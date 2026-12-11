@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>English 8 Rewrite Master - 200 Câu Trắc Nghiệm</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+            min-height: 100vh;
+            color: #1e293b;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Hiệu ứng thẻ 3D sáng, sạch, nổi nhẹ */
+        .card-3d {
+            background: #ffffff;
+            border-radius: 1.25rem;
+            box-shadow: 
+                0 10px 25px -5px rgba(15, 23, 42, 0.06),
+                0 4px 10px -2px rgba(15, 23, 42, 0.04),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        /* Nút bấm 3D xúc giác */
+        .btn-3d {
+            transition: all 0.12s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            top: 0;
+        }
+        .btn-3d:active:not(:disabled) {
+            top: 3px;
+            box-shadow: none !important;
+        }
+
+        .btn-blue {
+            background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+            box-shadow: 0 4px 0 #1d4ed8, 0 6px 12px rgba(37, 99, 235, 0.25);
+            color: white;
+        }
+        .btn-green {
+            background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+            box-shadow: 0 4px 0 #15803d, 0 6px 12px rgba(22, 163, 74, 0.25);
+            color: white;
+        }
+        .btn-orange {
+            background: linear-gradient(180deg, #f97316 0%, #ea580c 100%);
+            box-shadow: 0 4px 0 #c2410c, 0 6px 12px rgba(234, 88, 12, 0.25);
+            color: white;
+        }
+        .btn-yellow {
+            background: linear-gradient(180deg, #eab308 0%, #ca8a04 100%);
+            box-shadow: 0 4px 0 #a16207, 0 6px 12px rgba(202, 138, 4, 0.25);
+            color: white;
+        }
+        .btn-slate {
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+            box-shadow: 0 3px 0 #cbd5e1, 0 4px 8px rgba(15, 23, 42, 0.05);
+            border: 1px solid #e2e8f0;
+            color: #334155;
+        }
+
+        /* Trạng thái phương án A, B, C, D */
+        .option-btn {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 3px 0 #e2e8f0;
+            transition: all 0.12s ease;
+        }
+        .option-btn:hover:not(:disabled) {
+            border-color: #93c5fd;
+            background: #eff6ff;
+        }
+        .option-btn:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #e2e8f0;
+        }
+        .option-selected {
+            border-color: #3b82f6 !important;
+            background: #eff6ff !important;
+            box-shadow: 0 3px 0 #2563eb !important;
+        }
+        .option-correct {
+            border-color: #16a34a !important;
+            background: #dcfce7 !important;
+            box-shadow: 0 3px 0 #15803d !important;
+            color: #14532d !important;
+        }
+        .option-wrong {
+            border-color: #ea580c !important;
+            background: #ffedd5 !important;
+            box-shadow: 0 3px 0 #c2410c !important;
+            color: #7c2d12 !important;
+        }
+
+        /* Tùy chỉnh thanh cuộn siêu gọn */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-start sm:justify-center p-2 sm:p-4 select-none">
+
+    <!-- Container chính tối ưu Mobile-First -->
+    <div id="app" class="w-full max-w-2xl flex flex-col gap-2.5 sm:gap-3.5">
+        
+        <!-- Header & Menu 4 Dạng -->
+        <header class="card-3d p-2.5 sm:p-3.5 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-sm sm:text-base shadow-sm">
+                        E8
+                    </div>
+                    <div>
+                        <h1 class="text-sm sm:text-base font-extrabold text-slate-800 leading-tight">REWRITE ENGLISH 8</h1>
+                        <p class="text-[11px] sm:text-xs text-slate-500 font-medium">Ngân hàng 200 câu • 4 Chuyên đề</p>
+                    </div>
+                </div>
+
+                <!-- Thống kê nhanh -->
+                <div class="flex items-center gap-1.5 sm:gap-2 text-xs font-bold">
+                    <span class="px-2 py-1 rounded-lg bg-green-100 text-green-700 border border-green-200" title="Số câu đúng">
+                        ✓ <span id="stat-correct">0</span>
+                    </span>
+                    <span class="px-2 py-1 rounded-lg bg-orange-100 text-orange-700 border border-orange-200" title="Số câu sai">
+                        ✕ <span id="stat-wrong">0</span>
+                    </span>
+                    <button onclick="showSummaryModal()" class="btn-3d btn-yellow px-2.5 py-1 rounded-lg text-xs font-bold">
+                        Tổng kết
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menu 4 dạng bài -->
+            <div class="grid grid-cols-4 gap-1.5" id="category-tabs">
+                <button onclick="selectCategory(0)" id="tab-0" class="py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-bold transition-all border text-center">
+                    1. OR → IF
+                </button>
+                <button onclick="selectCategory(1)" id="tab-1" class="py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-bold transition-all border text-center">
+                    2. OR → UNLESS
+                </button>
+                <button onclick="selectCategory(2)" id="tab-2" class="py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-bold transition-all border text-center">
+                    3. IF → UNLESS
+                </button>
+                <button onclick="selectCategory(3)" id="tab-3" class="py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-bold transition-all border text-center">
+                    4. UNLESS → IF
+                </button>
+            </div>
+
+            <!-- Thanh tiến độ & Chế độ xem lại -->
+            <div class="flex items-center gap-2">
+                <span id="question-counter" class="text-xs font-extrabold text-blue-700 whitespace-nowrap">Câu 1/50</span>
+                <div class="flex-1 h-2.5 bg-slate-200 rounded-full overflow-hidden shadow-inner">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-500 to-green-500 transition-all duration-300" style="width: 2%"></div>
+                </div>
+                <span id="progress-percent" class="text-[11px] font-bold text-slate-600 w-9 text-right">0%</span>
+            </div>
+            
+            <!-- Banner thông báo đang ở chế độ REVIEW câu sai -->
+            <div id="review-banner" class="hidden bg-orange-100 border border-orange-300 text-orange-800 px-3 py-1 rounded-xl text-xs font-bold flex items-center justify-between">
+                <span>🔍 Đang xem lại các câu làm sai (<span id="review-count">0</span> câu)</span>
+                <button onclick="exitReviewMode()" class="underline text-orange-900 hover:text-black">Thoát</button>
+            </div>
+        </header>
+
+        <!-- Khu vực Câu hỏi & 4 Phương án -->
+        <main class="card-3d p-3 sm:p-5 flex flex-col gap-2.5 sm:gap-3.5">
+            <!-- Nhãn dạng bài & Từ khóa -->
+            <div class="flex items-center justify-between gap-2">
+                <span id="badge-type" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-blue-100 text-blue-700 border border-blue-200">
+                    DẠNG 1: OR → IF
+                </span>
+                <span id="badge-keyword" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200">
+                    Từ khóa: If
+                </span>
+            </div>
+
+            <!-- Câu dẫn tiếng Anh gốc -->
+            <div class="bg-slate-50 border border-slate-200/90 rounded-xl p-3 sm:p-3.5">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Chọn câu viết lại đúng nghĩa:</p>
+                <h2 id="question-text" class="text-base sm:text-lg font-bold text-slate-800 leading-snug">
+                    Loading question...
+                </h2>
+                
+                <!-- Khung dịch tiếng Việt (Toggle) -->
+                <div id="translate-box" class="hidden mt-2 pt-2 border-t border-slate-200 text-xs sm:text-sm text-blue-700 font-medium flex items-start gap-1.5">
+                    <span>🇻🇳</span>
+                    <span id="translate-text">Bản dịch tiếng Việt...</span>
+                </div>
+            </div>
+
+            <!-- Khung công thức ngữ pháp (Toggle) -->
+            <div id="grammar-box" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-xs text-amber-900">
+                <div class="font-extrabold text-amber-800 mb-0.5 flex items-center gap-1">
+                    <span>📘 CÔNG THỨC ÁP DỤNG:</span>
+                </div>
+                <p id="grammar-text" class="font-semibold leading-relaxed"></p>
+            </div>
+
+            <!-- 4 Phương án A, B, C, D -->
+            <div id="options-container" class="flex flex-col gap-2">
+                <!-- Render bằng JS -->
+            </div>
+
+            <!-- Khung phản hồi Đúng / Sai & Giải thích -->
+            <div id="feedback-box" class="hidden rounded-xl p-3 border text-xs sm:text-sm transition-all">
+                <div class="flex items-center gap-2 font-extrabold mb-1" id="feedback-title">
+                    <!-- Đúng hoặc Sai -->
+                </div>
+                <p id="feedback-explanation" class="leading-relaxed font-medium"></p>
+            </div>
+        </main>
+
+        <!-- Thanh công cụ & Điều hướng (BACK / NEXT cạnh nhau) -->
+        <footer class="card-3d p-2.5 sm:p-3 flex flex-col gap-2">
+            <!-- Hàng 1: Các nút hỗ trợ chức năng -->
+            <div class="grid grid-cols-4 gap-1.5">
+                <button onclick="toggleTranslate()" id="btn-translate" class="btn-3d btn-slate py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1">
+                    <span>🇻🇳</span> Dịch
+                </button>
+                <button onclick="toggleGrammar()" id="btn-grammar" class="btn-3d btn-slate py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1">
+                    <span>📘</span> Công thức
+                </button>
+                <button onclick="startReviewWrong()" id="btn-review" class="btn-3d btn-orange py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1">
+                    <span>🔍</span> Câu sai
+                </button>
+                <button onclick="confirmRestart()" class="btn-3d btn-slate py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1 text-rose-600">
+                    <span>↻</span> Làm lại
+                </button>
+            </div>
+
+            <!-- Hàng 2: BACK - CHECK - NEXT đặt cạnh nhau gọn gàng -->
+            <div class="grid grid-cols-3 gap-2">
+                <button onclick="prevQuestion()" id="btn-back" class="btn-3d btn-slate py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1 disabled:opacity-40">
+                    ← BACK
+                </button>
+                <button onclick="checkCurrentAnswer()" id="btn-check" class="btn-3d btn-green py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1">
+                    ✓ CHECK
+                </button>
+                <button onclick="nextQuestion()" id="btn-next" class="btn-3d btn-blue py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1">
+                    NEXT →
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal Tổng Kết Kết Quả -->
+    <div id="summary-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-3">
+        <div class="card-3d w-full max-w-md p-5 flex flex-col gap-4 animate-fade-in">
+            <div class="text-center">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-blue-500 to-green-500 text-white flex items-center justify-center text-2xl font-black shadow-md mb-2">
+                    🏆
+                </div>
+                <h3 class="text-xl font-extrabold text-slate-800">TỔNG KẾT KẾT QUẢ</h3>
+                <p id="summary-subtitle" class="text-xs text-slate-500 font-medium mt-0.5">Toàn bộ ngân hàng 200 câu hỏi</p>
+            </div>
+
+            <!-- Thống kê chi tiết -->
+            <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-2.5">
+                    <div class="text-[11px] font-bold text-blue-600 uppercase">Điểm số</div>
+                    <div id="sum-score" class="text-xl font-black text-blue-800 mt-0.5">0.0</div>
+                </div>
+                <div class="bg-green-50 border border-green-200 rounded-xl p-2.5">
+                    <div class="text-[11px] font-bold text-green-600 uppercase">Câu đúng</div>
+                    <div id="sum-correct" class="text-xl font-black text-green-700 mt-0.5">0</div>
+                </div>
+                <div class="bg-orange-50 border border-orange-200 rounded-xl p-2.5">
+                    <div class="text-[11px] font-bold text-orange-600 uppercase">Câu sai</div>
+                    <div id="sum-wrong" class="text-xl font-black text-orange-700 mt-0.5">0</div>
+                </div>
+            </div>
+
+            <!-- Tiến độ từng dạng bài -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col gap-2 text-xs">
+                <div class="font-extrabold text-slate-700">Chi tiết 4 chuyên đề (50 câu/dạng):</div>
+                <div id="category-breakdown" class="flex flex-col gap-1.5"></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+                <button onclick="closeSummaryModal(); startReviewWrong();" class="btn-3d btn-orange py-2.5 rounded-xl text-xs font-extrabold">
+                    🔍 Xem lại câu sai
+                </button>
+                <button onclick="closeSummaryModal()" class="btn-3d btn-blue py-2.5 rounded-xl text-xs font-extrabold">
+                    Tiếp tục luyện tập
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Hộp Thoại Thông Báo / Xác Nhận (Thay thế alert/confirm) -->
+    <div id="dialog-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="card-3d w-full max-w-sm p-5 flex flex-col gap-3 text-center">
+            <h4 id="dialog-title" class="text-base font-extrabold text-slate-800">Thông báo</h4>
+            <p id="dialog-message" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+            <div id="dialog-buttons" class="flex gap-2 justify-center mt-1"></div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // NGÂN HÀNG DỮ LIỆU 200 CÂU TRẮC NGHIỆM REWRITE ENGLISH 8 (4 DẠNG x 50 CÂU)
+        // =========================================================================
+        
+        const CATEGORIES = [
+            {
+                id: 0,
+                name: "DẠNG 1: OR → IF",
+                shortName: "1. OR → IF",
+                keyword: "If",
+                formula: "V1 / Don't V1 + ..., OR + S + will/can + V0  ⇒  If + S + don't/doesn't + V0 (hoặc V1/s/es), S + will/can + V0 (Mệnh đề trước OR đổi sang thể phủ định)."
+            },
+            {
+                id: 1,
+                name: "DẠNG 2: OR → UNLESS",
+                shortName: "2. OR → UNLESS",
+                keyword: "Unless",
+                formula: "V1 + ..., OR + S + will/can + V0  ⇒  Unless + S + V1/s/es (khẳng định), S + will/can + V0 (Unless = If... not, nên giữ nguyên động từ khẳng định ở mệnh đề trước OR)."
+            },
+            {
+                id: 2,
+                name: "DẠNG 3: IF → UNLESS",
+                shortName: "3. IF → UNLESS",
+                keyword: "Unless",
+                formula: "If + S + don't/doesn't + V0, S + will/can + V0  ⇒  Unless + S + V1/s/es, S + will/can + V0. (Nếu mệnh đề If khẳng định: đổi mệnh đề chính sang phủ định)."
+            },
+            {
+                id: 3,
+                name: "DẠNG 4: UNLESS → IF",
+                shortName: "4. UNLESS → IF",
+                keyword: "If",
+                formula: "Unless + S + V1/s/es, S + will/can + V0  ⇒  If + S + don't/doesn't + V0, S + will/can + V0 (Thay Unless bằng If + phủ định của động từ)."
+            }
+        ];
+
+        // Dữ liệu 50 câu DẠNG 1: OR -> IF
+        const rawType1 = [
+            ["Hurry up, or you will miss the last bus.", "Nhanh lên, nếu không bạn sẽ lỡ chuyến xe buýt cuối cùng.", "If you don't hurry up, you will miss the last bus.", "If you hurry up, you will miss the last bus.", "If you didn't hurry up, you will miss the last bus.", "If you don't hurry up, you won't miss the last bus."],
+            ["Study harder, or you will fail the final exam.", "Học chăm chỉ hơn đi, nếu không bạn sẽ trượt kỳ thi cuối kỳ.", "If you don't study harder, you will fail the final exam.", "If you study harder, you will fail the final exam.", "If you doesn't study harder, you will fail the final exam.", "If you don't study harder, you won't fail the final exam."],
+            ["Water the flowers regularly, or they will die.", "Tưới hoa thường xuyên đi, nếu không chúng sẽ chết.", "If you don't water the flowers regularly, they will die.", "If you water the flowers regularly, they will die.", "If you don't water the flowers regularly, they won't die.", "If the flowers don't water regularly, they will die."],
+            ["Put on your coat, or you will catch a cold.", "Mặc áo khoác vào đi, nếu không bạn sẽ bị cảm lạnh.", "If you don't put on your coat, you will catch a cold.", "If you put on your coat, you will catch a cold.", "If you didn't put on your coat, you will catch a cold.", "If you don't put on your coat, you won't catch a cold."],
+            ["Leave now, or we will be late for the meeting.", "Rời đi ngay bây giờ, nếu không chúng ta sẽ trễ cuộc họp.", "If we don't leave now, we will be late for the meeting.", "If we leave now, we will be late for the meeting.", "If we don't leave now, we won't be late for the meeting.", "If you don't leave now, we will late for the meeting."],
+            ["Save money now, or you won't have enough to buy a bike.", "Tiết kiệm tiền ngay bây giờ, nếu không bạn sẽ không đủ tiền mua xe đạp.", "If you don't save money now, you won't have enough to buy a bike.", "If you save money now, you won't have enough to buy a bike.", "If you don't save money now, you will have enough to buy a bike.", "If you doesn't save money now, you won't have enough to buy a bike."],
+            ["Be quiet, or you will wake the baby up.", "Giữ im lặng đi, nếu không bạn sẽ đánh thức em bé dậy.", "If you aren't quiet, you will wake the baby up.", "If you don't be quiet, you will wake the baby up.", "If you are quiet, you will wake the baby up.", "If you aren't quiet, you won't wake the baby up."],
+            ["Turn off the lights before leaving, or we will waste electricity.", "Tắt đèn trước khi rời đi, nếu không chúng ta sẽ lãng phí điện.", "If we don't turn off the lights before leaving, we will waste electricity.", "If we turn off the lights before leaving, we will waste electricity.", "If we don't turn off the lights before leaving, we won't waste electricity.", "If we didn't turn off the lights before leaving, we will waste electricity."],
+            ["Eat more vegetables, or you will lack essential vitamins.", "Ăn nhiều rau hơn đi, nếu không bạn sẽ thiếu các vitamin thiết yếu.", "If you don't eat more vegetables, you will lack essential vitamins.", "If you eat more vegetables, you will lack essential vitamins.", "If you don't eat more vegetables, you won't lack essential vitamins.", "If you doesn't eat more vegetables, you will lack essential vitamins."],
+            ["Wear a helmet when riding a motorbike, or you will get fined.", "Đội mũ bảo hiểm khi đi xe máy, nếu không bạn sẽ bị phạt.", "If you don't wear a helmet when riding a motorbike, you will get fined.", "If you wear a helmet when riding a motorbike, you will get fined.", "If you don't wear a helmet when riding a motorbike, you won't get fined.", "If you didn't wear a helmet when riding a motorbike, you will get fined."],
+            ["Practice speaking English every day, or you won't improve your fluency.", "Luyện nói tiếng Anh mỗi ngày, nếu không bạn sẽ không cải thiện được sự trôi chảy.", "If you don't practice speaking English every day, you won't improve your fluency.", "If you practice speaking English every day, you won't improve your fluency.", "If you don't practice speaking English every day, you will improve your fluency.", "If you doesn't practice speaking English every day, you won't improve your fluency."],
+            ["Take an umbrella with you, or you will get wet in the rain.", "Mang theo ô bên mình, nếu không bạn sẽ bị ướt mưa.", "If you don't take an umbrella with you, you will get wet in the rain.", "If you take an umbrella with you, you will get wet in the rain.", "If you don't take an umbrella with you, you won't get wet in the rain.", "If you didn't take an umbrella with you, you will get wet in the rain."],
+            ["Drive carefully, or you may cause a serious accident.", "Lái xe cẩn thận, nếu không bạn có thể gây ra tai nạn nghiêm trọng.", "If you don't drive carefully, you may cause a serious accident.", "If you drive carefully, you may cause a serious accident.", "If you don't drive carefully, you may not cause a serious accident.", "If you doesn't drive carefully, you may cause a serious accident."],
+            ["Stop eating too much junk food, or you will gain weight quickly.", "Ngừng ăn quá nhiều đồ ăn vặt, nếu không bạn sẽ tăng cân nhanh chóng.", "If you don't stop eating too much junk food, you will gain weight quickly.", "If you stop eating too much junk food, you will gain weight quickly.", "If you don't stop eating too much junk food, you won't gain weight quickly.", "If you didn't stop eating too much junk food, you will gain weight quickly."],
+            ["Book the tickets early, or there won't be any seats left.", "Đặt vé sớm đi, nếu không sẽ chẳng còn chỗ ngồi nào đâu.", "If you don't book the tickets early, there won't be any seats left.", "If you book the tickets early, there won't be any seats left.", "If you don't book the tickets early, there will be any seats left.", "If you doesn't book the tickets early, there won't be any seats left."],
+            ["Do your homework now, or the teacher will punish you tomorrow.", "Làm bài tập về nhà ngay bây giờ, nếu không giáo viên sẽ phạt bạn vào ngày mai.", "If you don't do your homework now, the teacher will punish you tomorrow.", "If you do your homework now, the teacher will punish you tomorrow.", "If you don't do your homework now, the teacher won't punish you tomorrow.", "If you didn't do your homework now, the teacher will punish you tomorrow."],
+            ["Keep the environment clean, or pollution will become worse.", "Giữ gìn môi trường sạch sẽ, nếu không ô nhiễm sẽ trở nên tồi tệ hơn.", "If we don't keep the environment clean, pollution will become worse.", "If we keep the environment clean, pollution will become worse.", "If we don't keep the environment clean, pollution won't become worse.", "If pollution doesn't keep clean, we will become worse."],
+            ["Lock the door carefully, or thieves will break into your house.", "Khóa cửa cẩn thận, nếu không trộm sẽ đột nhập vào nhà bạn.", "If you don't lock the door carefully, thieves will break into your house.", "If you lock the door carefully, thieves will break into your house.", "If you don't lock the door carefully, thieves won't break into your house.", "If you didn't lock the door carefully, thieves will break into your house."],
+            ["Go to bed early tonight, or you will feel tired tomorrow morning.", "Tối nay đi ngủ sớm đi, nếu không sáng mai bạn sẽ cảm thấy mệt mỏi.", "If you don't go to bed early tonight, you will feel tired tomorrow morning.", "If you go to bed early tonight, you will feel tired tomorrow morning.", "If you don't go to bed early tonight, you won't feel tired tomorrow morning.", "If you doesn't go to bed early tonight, you will feel tired tomorrow morning."],
+            ["Tell me the truth, or I will never trust you again.", "Nói cho tôi sự thật đi, nếu không tôi sẽ không bao giờ tin bạn nữa.", "If you don't tell me the truth, I will never trust you again.", "If you tell me the truth, I will never trust you again.", "If you don't tell me the truth, I will always trust you again.", "If you didn't tell me the truth, I will never trust you again."],
+            ["Use reusable bags, or plastic waste will destroy the ocean.", "Sử dụng túi tái sử dụng đi, nếu không rác thải nhựa sẽ hủy hoại đại dương.", "If we don't use reusable bags, plastic waste will destroy the ocean.", "If we use reusable bags, plastic waste will destroy the ocean.", "If we don't use reusable bags, plastic waste won't destroy the ocean.", "If plastic waste doesn't use reusable bags, it will destroy the ocean."],
+            ["Brush your teeth twice a day, or you will have toothache.", "Đánh răng hai lần một ngày, nếu không bạn sẽ bị đau răng.", "If you don't brush your teeth twice a day, you will have toothache.", "If you brush your teeth twice a day, you will have toothache.", "If you don't brush your teeth twice a day, you won't have toothache.", "If you doesn't brush your teeth twice a day, you will have toothache."],
+            ["Listen to the instructions carefully, or you will make mistakes.", "Nghe hướng dẫn cẩn thận, nếu không bạn sẽ mắc lỗi.", "If you don't listen to the instructions carefully, you will make mistakes.", "If you listen to the instructions carefully, you will make mistakes.", "If you don't listen to the instructions carefully, you won't make mistakes.", "If you didn't listen to the instructions carefully, you will make mistakes."],
+            ["Run faster, or he will catch up with you.", "Chạy nhanh hơn đi, nếu không anh ấy sẽ đuổi kịp bạn.", "If you don't run faster, he will catch up with you.", "If you run faster, he will catch up with you.", "If you don't run faster, he won't catch up with you.", "If he doesn't run faster, he will catch up with you."],
+            ["Check your work again, or you might miss some spelling errors.", "Kiểm tra lại bài làm của bạn đi, nếu không bạn có thể bỏ sót vài lỗi chính tả.", "If you don't check your work again, you might miss some spelling errors.", "If you check your work again, you might miss some spelling errors.", "If you don't check your work again, you might not miss some spelling errors.", "If you didn't check your work again, you might miss some spelling errors."],
+            ["Follow the traffic rules, or you will be in danger.", "Tuân thủ luật giao thông, nếu không bạn sẽ gặp nguy hiểm.", "If you don't follow the traffic rules, you will be in danger.", "If you follow the traffic rules, you will be in danger.", "If you don't follow the traffic rules, you won't be in danger.", "If you doesn't follow the traffic rules, you will be in danger."],
+            ["Charge your phone now, or its battery will run out soon.", "Sạc điện thoại ngay bây giờ, nếu không pin của nó sẽ sớm cạn.", "If you don't charge your phone now, its battery will run out soon.", "If you charge your phone now, its battery will run out soon.", "If you don't charge your phone now, its battery won't run out soon.", "If its battery doesn't charge now, it will run out soon."],
+            ["Apologize to her right away, or she won't forgive you.", "Xin lỗi cô ấy ngay lập tức đi, nếu không cô ấy sẽ không tha thứ cho bạn.", "If you don't apologize to her right away, she won't forgive you.", "If you apologize to her right away, she won't forgive you.", "If you don't apologize to her right away, she will forgive you.", "If she doesn't apologize right away, she won't forgive you."],
+            ["Plant more trees, or the air will become heavily polluted.", "Trồng thêm nhiều cây xanh đi, nếu không không khí sẽ bị ô nhiễm nặng.", "If we don't plant more trees, the air will become heavily polluted.", "If we plant more trees, the air will become heavily polluted.", "If we don't plant more trees, the air won't become heavily polluted.", "If the air doesn't plant more trees, it will become heavily polluted."],
+            ["Pay attention to the lesson, or you won't understand the grammar.", "Chú ý vào bài học đi, nếu không bạn sẽ không hiểu ngữ pháp.", "If you don't pay attention to the lesson, you won't understand the grammar.", "If you pay attention to the lesson, you won't understand the grammar.", "If you don't pay attention to the lesson, you will understand the grammar.", "If you doesn't pay attention to the lesson, you won't understand the grammar."],
+            ["Wear warm clothes in winter, or you will get sick.", "Mặc quần áo ấm vào mùa đông, nếu không bạn sẽ bị ốm.", "If you don't wear warm clothes in winter, you will get sick.", "If you wear warm clothes in winter, you will get sick.", "If you don't wear warm clothes in winter, you won't get sick.", "If you didn't wear warm clothes in winter, you will get sick."],
+            ["Finish your project on time, or you will lose marks.", "Hoàn thành dự án đúng hạn đi, nếu không bạn sẽ bị trừ điểm.", "If you don't finish your project on time, you will lose marks.", "If you finish your project on time, you will lose marks.", "If you don't finish your project on time, you won't lose marks.", "If you doesn't finish your project on time, you will lose marks."],
+            ["Keep quiet in the library, or the librarian will ask you to leave.", "Giữ trật tự trong thư viện, nếu không thủ thư sẽ yêu cầu bạn rời đi.", "If you don't keep quiet in the library, the librarian will ask you to leave.", "If you keep quiet in the library, the librarian will ask you to leave.", "If you don't keep quiet in the library, the librarian won't ask you to leave.", "If the librarian doesn't keep quiet, he will ask you to leave."],
+            ["Walk faster, or we will miss the beginning of the film.", "Đi bộ nhanh hơn đi, nếu không chúng ta sẽ bỏ lỡ phần đầu bộ phim.", "If we don't walk faster, we will miss the beginning of the film.", "If we walk faster, we will miss the beginning of the film.", "If we don't walk faster, we won't miss the beginning of the film.", "If we didn't walk faster, we will miss the beginning of the film."],
+            ["Read the questions carefully, or you will choose the wrong answers.", "Đọc kỹ câu hỏi đi, nếu không bạn sẽ chọn sai đáp án.", "If you don't read the questions carefully, you will choose the wrong answers.", "If you read the questions carefully, you will choose the wrong answers.", "If you don't read the questions carefully, you won't choose the wrong answers.", "If you doesn't read the questions carefully, you will choose the wrong answers."],
+            ["Take this medicine, or your headache won't go away.", "Uống thuốc này đi, nếu không cơn đau đầu của bạn sẽ không khỏi đâu.", "If you don't take this medicine, your headache won't go away.", "If you take this medicine, your headache won't go away.", "If you don't take this medicine, your headache will go away.", "If your headache doesn't take this medicine, it won't go away."],
+            ["Stay away from that dog, or it will bite you.", "Tránh xa con chó đó ra, nếu không nó sẽ cắn bạn đấy.", "If you don't stay away from that dog, it will bite you.", "If you stay away from that dog, it will bite you.", "If you don't stay away from that dog, it won't bite you.", "If that dog doesn't stay away, it will bite you."],
+            ["Write down the address, or you will forget where she lives.", "Ghi lại địa chỉ đi, nếu không bạn sẽ quên nơi cô ấy sống.", "If you don't write down the address, you will forget where she lives.", "If you write down the address, you will forget where she lives.", "If you don't write down the address, you won't forget where she lives.", "If you didn't write down the address, you will forget where she lives."],
+            ["Save water every day, or we will face a serious shortage.", "Tiết kiệm nước mỗi ngày, nếu không chúng ta sẽ đối mặt với sự thiếu hụt nghiêm trọng.", "If we don't save water every day, we will face a serious shortage.", "If we save water every day, we will face a serious shortage.", "If we don't save water every day, we won't face a serious shortage.", "If we didn't save water every day, we will face a serious shortage."],
+            ["Respect the local customs, or local people will feel offended.", "Tôn trọng phong tục địa phương, nếu không người dân địa phương sẽ cảm thấy bị xúc phạm.", "If you don't respect the local customs, local people will feel offended.", "If you respect the local customs, local people will feel offended.", "If you don't respect the local customs, local people won't feel offended.", "If local people don't respect customs, they will feel offended."],
+            ["Set your alarm clock, or you will oversleep tomorrow.", "Đặt đồng hồ báo thức đi, nếu không ngày mai bạn sẽ ngủ quên đấy.", "If you don't set your alarm clock, you will oversleep tomorrow.", "If you set your alarm clock, you will oversleep tomorrow.", "If you don't set your alarm clock, you won't oversleep tomorrow.", "If you doesn't set your alarm clock, you will oversleep tomorrow."],
+            ["Work together as a team, or we won't complete the task.", "Làm việc nhóm cùng nhau đi, nếu không chúng ta sẽ không hoàn thành nhiệm vụ.", "If we don't work together as a team, we won't complete the task.", "If we work together as a team, we won't complete the task.", "If we don't work together as a team, we will complete the task.", "If we didn't work together as a team, we won't complete the task."],
+            ["Repair the roof now, or the rain will leak into the house.", "Sửa mái nhà ngay bây giờ, nếu không mưa sẽ dột vào nhà.", "If you don't repair the roof now, the rain will leak into the house.", "If you repair the roof now, the rain will leak into the house.", "If you don't repair the roof now, the rain won't leak into the house.", "If the rain doesn't repair the roof, it will leak into the house."],
+            ["Bring your student card, or you can't enter the exam room.", "Mang theo thẻ học sinh, nếu không bạn không thể vào phòng thi.", "If you don't bring your student card, you can't enter the exam room.", "If you bring your student card, you can't enter the exam room.", "If you don't bring your student card, you can enter the exam room.", "If you didn't bring your student card, you can't enter the exam room."],
+            ["Exercise regularly, or you won't stay fit and healthy.", "Tập thể dục thường xuyên, nếu không bạn sẽ không giữ được vóc dáng và sức khỏe.", "If you don't exercise regularly, you won't stay fit and healthy.", "If you exercise regularly, you won't stay fit and healthy.", "If you don't exercise regularly, you will stay fit and healthy.", "If you doesn't exercise regularly, you won't stay fit and healthy."],
+            ["Turn down the music, or the neighbors will complain.", "Vặn nhỏ nhạc xuống, nếu không hàng xóm sẽ phàn nàn đấy.", "If you don't turn down the music, the neighbors will complain.", "If you turn down the music, the neighbors will complain.", "If you don't turn down the music, the neighbors won't complain.", "If the neighbors don't turn down the music, they will complain."],
+            ["Speak loudly, or the audience at the back won't hear you.", "Nói to lên, nếu không khán giả ở phía sau sẽ không nghe thấy bạn.", "If you don't speak loudly, the audience at the back won't hear you.", "If you speak loudly, the audience at the back won't hear you.", "If you don't speak loudly, the audience at the back will hear you.", "If you doesn't speak loudly, the audience at the back won't hear you."],
+            ["Clean your room today, or Mom will get angry with you.", "Dọn phòng của bạn hôm nay đi, nếu không mẹ sẽ giận bạn đấy.", "If you don't clean your room today, Mom will get angry with you.", "If you clean your room today, Mom will get angry with you.", "If you don't clean your room today, Mom won't get angry with you.", "If Mom doesn't clean your room, she will get angry with you."],
+            ["Take notes during the lecture, or you will forget the main points.", "Ghi chép trong suốt bài giảng, nếu không bạn sẽ quên các ý chính.", "If you don't take notes during the lecture, you will forget the main points.", "If you take notes during the lecture, you will forget the main points.", "If you don't take notes during the lecture, you won't forget the main points.", "If you didn't take notes during the lecture, you will forget the main points."],
+            ["Protect wild animals, or many species will become extinct.", "Bảo vệ động vật hoang dã, nếu không nhiều loài sẽ bị tuyệt chủng.", "If we don't protect wild animals, many species will become extinct.", "If we protect wild animals, many species will become extinct.", "If we don't protect wild animals, many species won't become extinct.", "If many species don't protect wild animals, they will become extinct."]
+        ];
+
+        // Dữ liệu 50 câu DẠNG 2: OR -> UNLESS
+        const rawType2 = [
+            ["Hurry up, or you will miss the train.", "Nhanh lên, nếu không bạn sẽ lỡ chuyến tàu.", "Unless you hurry up, you will miss the train.", "Unless you don't hurry up, you will miss the train.", "Unless you hurry up, you won't miss the train.", "Unless you hurried up, you will miss the train."],
+            ["Study harder, or you won't pass the entrance exam.", "Học chăm chỉ hơn đi, nếu không bạn sẽ không đỗ kỳ thi tuyển sinh.", "Unless you study harder, you won't pass the entrance exam.", "Unless you don't study harder, you won't pass the entrance exam.", "Unless you study harder, you will pass the entrance exam.", "Unless you studies harder, you won't pass the entrance exam."],
+            ["Water the plants, or they will wither in the sun.", "Tưới cây đi, nếu không chúng sẽ héo dưới ánh nắng.", "Unless you water the plants, they will wither in the sun.", "Unless you don't water the plants, they will wither in the sun.", "Unless you water the plants, they won't wither in the sun.", "Unless the plants water, they will wither in the sun."],
+            ["Wear a jacket, or you will freeze outside.", "Mặc áo khoác vào, nếu không bạn sẽ chết cóng ở ngoài trời.", "Unless you wear a jacket, you will freeze outside.", "Unless you don't wear a jacket, you will freeze outside.", "Unless you wear a jacket, you won't freeze outside.", "Unless you wore a jacket, you will freeze outside."],
+            ["Start now, or we won't finish the work before dark.", "Bắt đầu ngay bây giờ, nếu không chúng ta sẽ không xong việc trước khi trời tối.", "Unless we start now, we won't finish the work before dark.", "Unless we don't start now, we won't finish the work before dark.", "Unless we start now, we will finish the work before dark.", "Unless we started now, we won't finish the work before dark."],
+            ["Be careful with that knife, or you will cut yourself.", "Cẩn thận với con dao đó, nếu không bạn sẽ tự làm đứt tay.", "Unless you are careful with that knife, you will cut yourself.", "Unless you aren't careful with that knife, you will cut yourself.", "Unless you be careful with that knife, you will cut yourself.", "Unless you are careful with that knife, you won't cut yourself."],
+            ["Leave immediately, or you will get stuck in traffic.", "Rời đi ngay lập tức, nếu không bạn sẽ bị kẹt xe.", "Unless you leave immediately, you will get stuck in traffic.", "Unless you don't leave immediately, you will get stuck in traffic.", "Unless you leave immediately, you won't get stuck in traffic.", "Unless you leaves immediately, you will get stuck in traffic."],
+            ["Recycle more plastic, or the landfills will overflow.", "Tái chế nhiều nhựa hơn, nếu không các bãi chôn lấp sẽ quá tải.", "Unless we recycle more plastic, the landfills will overflow.", "Unless we don't recycle more plastic, the landfills will overflow.", "Unless we recycle more plastic, the landfills won't overflow.", "Unless the landfills recycle more plastic, they will overflow."],
+            ["Take a map with you, or you will get lost in the forest.", "Mang theo bản đồ, nếu không bạn sẽ bị lạc trong rừng.", "Unless you take a map with you, you will get lost in the forest.", "Unless you don't take a map with you, you will get lost in the forest.", "Unless you take a map with you, you won't get lost in the forest.", "Unless you took a map with you, you will get lost in the forest."],
+            ["Slow down, or the police will give you a speeding ticket.", "Chạy chậm lại, nếu không cảnh sát sẽ phạt bạn vì chạy quá tốc độ.", "Unless you slow down, the police will give you a speeding ticket.", "Unless you don't slow down, the police will give you a speeding ticket.", "Unless you slow down, the police won't give you a speeding ticket.", "Unless the police slow down, they will give you a ticket."],
+            ["Eat breakfast every morning, or you won't have energy to study.", "Ăn sáng mỗi ngày, nếu không bạn sẽ không có năng lượng để học.", "Unless you eat breakfast every morning, you won't have energy to study.", "Unless you don't eat breakfast every morning, you won't have energy to study.", "Unless you eat breakfast every morning, you will have energy to study.", "Unless you eats breakfast every morning, you won't have energy."],
+            ["Turn off the tap while brushing, or we will waste clean water.", "Tắt vòi nước khi đánh răng, nếu không chúng ta sẽ lãng phí nước sạch.", "Unless we turn off the tap while brushing, we will waste clean water.", "Unless we don't turn off the tap while brushing, we will waste clean water.", "Unless we turn off the tap while brushing, we won't waste clean water.", "Unless we turned off the tap while brushing, we will waste water."],
+            ["Listen carefully to the teacher, or you won't know how to do the test.", "Nghe kỹ lời giáo viên, nếu không bạn sẽ không biết cách làm bài kiểm tra.", "Unless you listen carefully to the teacher, you won't know how to do the test.", "Unless you don't listen carefully to the teacher, you won't know how to do the test.", "Unless you listen carefully to the teacher, you will know how to do the test.", "Unless you listened carefully to the teacher, you won't know how to do it."],
+            ["Call him right now, or he will leave without you.", "Gọi cho anh ấy ngay bây giờ, nếu không anh ấy sẽ rời đi mà không có bạn.", "Unless you call him right now, he will leave without you.", "Unless you don't call him right now, he will leave without you.", "Unless you call him right now, he won't leave without you.", "Unless he calls right now, he will leave without you."],
+            ["Save your document frequently, or you will lose your data.", "Lưu tài liệu thường xuyên, nếu không bạn sẽ mất dữ liệu.", "Unless you save your document frequently, you will lose your data.", "Unless you don't save your document frequently, you will lose your data.", "Unless you save your document frequently, you won't lose your data.", "Unless you saved your document frequently, you will lose your data."],
+            ["Wear sunscreen at the beach, or you will get sunburned.", "Bôi kem chống nắng ở bãi biển, nếu không bạn sẽ bị cháy nắng.", "Unless you wear sunscreen at the beach, you will get sunburned.", "Unless you don't wear sunscreen at the beach, you will get sunburned.", "Unless you wear sunscreen at the beach, you won't get sunburned.", "Unless you wears sunscreen at the beach, you will get sunburned."],
+            ["Wash your hands before eating, or you may get a stomachache.", "Rửa tay trước khi ăn, nếu không bạn có thể bị đau bụng.", "Unless you wash your hands before eating, you may get a stomachache.", "Unless you don't wash your hands before eating, you may get a stomachache.", "Unless you wash your hands before eating, you may not get a stomachache.", "Unless you washed your hands before eating, you may get a stomachache."],
+            ["Practice playing the guitar daily, or you won't perform well.", "Tập chơi đàn ghi-ta hàng ngày, nếu không bạn sẽ không biểu diễn tốt.", "Unless you practice playing the guitar daily, you won't perform well.", "Unless you don't practice playing the guitar daily, you won't perform well.", "Unless you practice playing the guitar daily, you will perform well.", "Unless you practiced playing the guitar daily, you won't perform well."],
+            ["Close the window, or mosquitoes will fly into the bedroom.", "Đóng cửa sổ lại, nếu không muỗi sẽ bay vào phòng ngủ.", "Unless you close the window, mosquitoes will fly into the bedroom.", "Unless you don't close the window, mosquitoes will fly into the bedroom.", "Unless you close the window, mosquitoes won't fly into the bedroom.", "Unless mosquitoes close the window, they will fly into the bedroom."],
+            ["Bring enough warm clothes, or you will be cold in Sa Pa.", "Mang đủ quần áo ấm, nếu không bạn sẽ bị lạnh ở Sa Pa.", "Unless you bring enough warm clothes, you will be cold in Sa Pa.", "Unless you don't bring enough warm clothes, you will be cold in Sa Pa.", "Unless you bring enough warm clothes, you won't be cold in Sa Pa.", "Unless you brought enough warm clothes, you will be cold in Sa Pa."],
+            ["Obey the school rules, or you will be suspended.", "Tuân thủ nội quy nhà trường, nếu không bạn sẽ bị đình chỉ học.", "Unless you obey the school rules, you will be suspended.", "Unless you don't obey the school rules, you will be suspended.", "Unless you obey the school rules, you won't be suspended.", "Unless you obeys the school rules, you will be suspended."],
+            ["Use public transport more, or traffic congestion will get worse.", "Sử dụng phương tiện công cộng nhiều hơn, nếu không ùn tắc giao thông sẽ tệ hơn.", "Unless we use public transport more, traffic congestion will get worse.", "Unless we don't use public transport more, traffic congestion will get worse.", "Unless we use public transport more, traffic congestion won't get worse.", "Unless traffic congestion uses public transport, it will get worse."],
+            ["Fix the brakes on your bike, or you will have an accident.", "Sửa phanh xe đạp đi, nếu không bạn sẽ gặp tai nạn.", "Unless you fix the brakes on your bike, you will have an accident.", "Unless you don't fix the brakes on your bike, you will have an accident.", "Unless you fix the brakes on your bike, you won't have an accident.", "Unless you fixed the brakes on your bike, you will have an accident."],
+            ["Arrive at the airport early, or you will miss your flight.", "Đến sân bay sớm đi, nếu không bạn sẽ lỡ chuyến bay.", "Unless you arrive at the airport early, you will miss your flight.", "Unless you don't arrive at the airport early, you will miss your flight.", "Unless you arrive at the airport early, you won't miss your flight.", "Unless you arrives at the airport early, you will miss your flight."],
+            ["Stop smoking immediately, or your health will deteriorate.", "Ngừng hút thuốc ngay lập tức, nếu không sức khỏe của bạn sẽ suy giảm.", "Unless you stop smoking immediately, your health will deteriorate.", "Unless you don't stop smoking immediately, your health will deteriorate.", "Unless you stop smoking immediately, your health won't deteriorate.", "Unless your health stops smoking, it will deteriorate."],
+            ["Prepare for the presentation well, or you will feel nervous.", "Chuẩn bị tốt cho bài thuyết trình, nếu không bạn sẽ cảm thấy lo lắng.", "Unless you prepare for the presentation well, you will feel nervous.", "Unless you don't prepare for the presentation well, you will feel nervous.", "Unless you prepare for the presentation well, you won't feel nervous.", "Unless you prepared for the presentation well, you will feel nervous."],
+            ["Keep the milk in the fridge, or it will go sour.", "Giữ sữa trong tủ lạnh, nếu không nó sẽ bị chua.", "Unless you keep the milk in the fridge, it will go sour.", "Unless you don't keep the milk in the fridge, it will go sour.", "Unless you keep the milk in the fridge, it won't go sour.", "Unless the milk keeps in the fridge, it will go sour."],
+            ["Review your lessons regularly, or you will forget the vocabulary.", "Ôn bài thường xuyên, nếu không bạn sẽ quên từ vựng.", "Unless you review your lessons regularly, you will forget the vocabulary.", "Unless you don't review your lessons regularly, you will forget the vocabulary.", "Unless you review your lessons regularly, you won't forget the vocabulary.", "Unless you reviewed your lessons regularly, you will forget it."],
+            ["Ask for help, or you won't be able to solve that hard problem.", "Nhờ giúp đỡ đi, nếu không bạn sẽ không thể giải bài toán khó đó.", "Unless you ask for help, you won't be able to solve that hard problem.", "Unless you don't ask for help, you won't be able to solve that hard problem.", "Unless you ask for help, you will be able to solve that hard problem.", "Unless you asked for help, you won't be able to solve it."],
+            ["Reduce carbon emissions, or global warming will accelerate.", "Giảm lượng khí thải carbon, nếu không sự nóng lên toàn cầu sẽ tăng tốc.", "Unless we reduce carbon emissions, global warming will accelerate.", "Unless we don't reduce carbon emissions, global warming will accelerate.", "Unless we reduce carbon emissions, global warming won't accelerate.", "Unless global warming reduces emissions, it will accelerate."],
+            ["Return the book on time, or you will have to pay a fine.", "Trả sách đúng hạn, nếu không bạn sẽ phải nộp phạt.", "Unless you return the book on time, you will have to pay a fine.", "Unless you don't return the book on time, you will have to pay a fine.", "Unless you return the book on time, you won't have to pay a fine.", "Unless you returns the book on time, you will have to pay a fine."],
+            ["Speak English in class, or your speaking skill won't get better.", "Nói tiếng Anh trong lớp, nếu không kỹ năng nói của bạn sẽ không khá lên.", "Unless you speak English in class, your speaking skill won't get better.", "Unless you don't speak English in class, your speaking skill won't get better.", "Unless you speak English in class, your speaking skill will get better.", "Unless your speaking skill speaks English, it won't get better."],
+            ["Check the weather forecast, or we might get caught in a storm.", "Kiểm tra dự báo thời tiết đi, nếu không chúng ta có thể gặp bão.", "Unless we check the weather forecast, we might get caught in a storm.", "Unless we don't check the weather forecast, we might get caught in a storm.", "Unless we check the weather forecast, we might not get caught in a storm.", "Unless we checked the weather forecast, we might get caught in a storm."],
+            ["Tie your shoelaces, or you will trip and fall.", "Buộc dây giày vào, nếu không bạn sẽ vấp ngã đấy.", "Unless you tie your shoelaces, you will trip and fall.", "Unless you don't tie your shoelaces, you will trip and fall.", "Unless you tie your shoelaces, you won't trip and fall.", "Unless you tied your shoelaces, you will trip and fall."],
+            ["Drink enough water every day, or your skin will become dry.", "Uống đủ nước mỗi ngày, nếu không da bạn sẽ bị khô.", "Unless you drink enough water every day, your skin will become dry.", "Unless you don't drink enough water every day, your skin will become dry.", "Unless you drink enough water every day, your skin won't become dry.", "Unless your skin drinks enough water, it will become dry."],
+            ["Be patient with him, or he won't tell you his secret.", "Kiên nhẫn với anh ấy đi, nếu không anh ấy sẽ không nói bí mật cho bạn đâu.", "Unless you are patient with him, he won't tell you his secret.", "Unless you aren't patient with him, he won't tell you his secret.", "Unless you be patient with him, he won't tell you his secret.", "Unless you are patient with him, he will tell you his secret."],
+            ["Buy the ingredients today, or we can't make the cake tomorrow.", "Mua nguyên liệu hôm nay đi, nếu không ngày mai chúng ta không làm bánh được.", "Unless we buy the ingredients today, we can't make the cake tomorrow.", "Unless we don't buy the ingredients today, we can't make the cake tomorrow.", "Unless we buy the ingredients today, we can make the cake tomorrow.", "Unless we bought the ingredients today, we can't make the cake tomorrow."],
+            ["Treat others with kindness, or nobody will want to be your friend.", "Đối xử tử tế với người khác, nếu không sẽ chẳng ai muốn làm bạn với bạn.", "Unless you treat others with kindness, nobody will want to be your friend.", "Unless you don't treat others with kindness, nobody will want to be your friend.", "Unless you treat others with kindness, everybody will want to be your friend.", "Unless nobody treats others with kindness, they will be your friend."],
+            ["Turn off your phone in the cinema, or you will disturb other people.", "Tắt điện thoại trong rạp chiếu phim, nếu không bạn sẽ làm phiền người khác.", "Unless you turn off your phone in the cinema, you will disturb other people.", "Unless you don't turn off your phone in the cinema, you will disturb other people.", "Unless you turn off your phone in the cinema, you won't disturb other people.", "Unless you turned off your phone in the cinema, you will disturb others."],
+            ["Work harder on your pronunciation, or foreigners won't understand you.", "Luyện phát âm chăm chỉ hơn, nếu không người nước ngoài sẽ không hiểu bạn.", "Unless you work harder on your pronunciation, foreigners won't understand you.", "Unless you don't work harder on your pronunciation, foreigners won't understand you.", "Unless you work harder on your pronunciation, foreigners will understand you.", "Unless foreigners work harder on pronunciation, they won't understand you."],
+            ["Leave a message, or she won't know that you called.", "Để lại lời nhắn đi, nếu không cô ấy sẽ không biết bạn đã gọi.", "Unless you leave a message, she won't know that you called.", "Unless you don't leave a message, she won't know that you called.", "Unless you leave a message, she will know that you called.", "Unless she leaves a message, she won't know that you called."],
+            ["Keep your password secret, or someone will hack your account.", "Giữ bí mật mật khẩu của bạn, nếu không ai đó sẽ hack tài khoản của bạn.", "Unless you keep your password secret, someone will hack your account.", "Unless you don't keep your password secret, someone will hack your account.", "Unless you keep your password secret, someone won't hack your account.", "Unless someone keeps your password secret, they will hack your account."],
+            ["Stop wasting time on games, or you will regret it later.", "Ngừng lãng phí thời gian vào trò chơi, nếu không sau này bạn sẽ hối hận.", "Unless you stop wasting time on games, you will regret it later.", "Unless you don't stop wasting time on games, you will regret it later.", "Unless you stop wasting time on games, you won't regret it later.", "Unless you stopped wasting time on games, you will regret it later."],
+            ["Wear a mask in crowded places, or you might catch the flu.", "Đeo khẩu trang ở nơi đông người, nếu không bạn có thể bị lây cúm.", "Unless you wear a mask in crowded places, you might catch the flu.", "Unless you don't wear a mask in crowded places, you might catch the flu.", "Unless you wear a mask in crowded places, you might not catch the flu.", "Unless you wore a mask in crowded places, you might catch the flu."],
+            ["Clean the wound properly, or it will get infected.", "Rửa sạch vết thương đúng cách, nếu không nó sẽ bị nhiễm trùng.", "Unless you clean the wound properly, it will get infected.", "Unless you don't clean the wound properly, it will get infected.", "Unless you clean the wound properly, it won't get infected.", "Unless the wound cleans properly, it will get infected."],
+            ["Save enough money, or you can't afford that laptop.", "Tiết kiệm đủ tiền đi, nếu không bạn không đủ khả năng mua chiếc laptop đó.", "Unless you save enough money, you can't afford that laptop.", "Unless you don't save enough money, you can't afford that laptop.", "Unless you save enough money, you can afford that laptop.", "Unless you saved enough money, you can't afford that laptop."],
+            ["Pay the electricity bill today, or they will cut off the power.", "Thanh toán hóa đơn tiền điện hôm nay, nếu không họ sẽ cắt điện.", "Unless you pay the electricity bill today, they will cut off the power.", "Unless you don't pay the electricity bill today, they will cut off the power.", "Unless you pay the electricity bill today, they won't cut off the power.", "Unless they pay the electricity bill today, they will cut off the power."],
+            ["Read the manual first, or you won't know how to operate the machine.", "Đọc sách hướng dẫn trước, nếu không bạn sẽ không biết cách vận hành máy.", "Unless you read the manual first, you won't know how to operate the machine.", "Unless you don't read the manual first, you won't know how to operate the machine.", "Unless you read the manual first, you will know how to operate the machine.", "Unless you reads the manual first, you won't know how to operate it."],
+            ["Get up early tomorrow, or you will miss the sunrise.", "Dậy sớm vào ngày mai, nếu không bạn sẽ bỏ lỡ cảnh bình minh.", "Unless you get up early tomorrow, you will miss the sunrise.", "Unless you don't get up early tomorrow, you will miss the sunrise.", "Unless you get up early tomorrow, you won't miss the sunrise.", "Unless you got up early tomorrow, you will miss the sunrise."],
+            ["Take care of the stray puppy, or it won't survive the cold night.", "Chăm sóc chú cún đi lạc đi, nếu không nó sẽ không sống sót qua đêm lạnh.", "Unless you take care of the stray puppy, it won't survive the cold night.", "Unless you don't take care of the stray puppy, it won't survive the cold night.", "Unless you take care of the stray puppy, it will survive the cold night.", "Unless the stray puppy takes care, it won't survive the cold night."]
+        ];
+
+        // Dữ liệu 50 câu DẠNG 3: IF -> UNLESS
+        const rawType3 = [
+            ["If it doesn't rain tomorrow, we will go camping in the mountains.", "Nếu ngày mai trời không mưa, chúng tôi sẽ đi cắm trại trên núi.", "Unless it rains tomorrow, we will go camping in the mountains.", "Unless it doesn't rain tomorrow, we will go camping in the mountains.", "Unless it rains tomorrow, we won't go camping in the mountains.", "Unless it rain tomorrow, we will go camping in the mountains."],
+            ["If you don't study hard, you won't get good grades.", "Nếu bạn không học chăm chỉ, bạn sẽ không đạt điểm cao.", "Unless you study hard, you won't get good grades.", "Unless you don't study hard, you won't get good grades.", "Unless you study hard, you will get good grades.", "Unless you studies hard, you won't get good grades."],
+            ["If she doesn't hurry, she will be late for school.", "Nếu cô ấy không nhanh lên, cô ấy sẽ bị trễ học.", "Unless she hurries, she will be late for school.", "Unless she hurry, she will be late for school.", "Unless she doesn't hurry, she will be late for school.", "Unless she hurries, she won't be late for school."],
+            ["If they don't invite me, I won't come to their party.", "Nếu họ không mời tôi, tôi sẽ không đến bữa tiệc của họ.", "Unless they invite me, I won't come to their party.", "Unless they don't invite me, I won't come to their party.", "Unless they invite me, I will come to their party.", "Unless they invites me, I won't come to their party."],
+            ["If he doesn't apologize, she won't talk to him anymore.", "Nếu anh ấy không xin lỗi, cô ấy sẽ không nói chuyện với anh ấy nữa.", "Unless he apologizes, she won't talk to him anymore.", "Unless he apologize, she won't talk to him anymore.", "Unless he doesn't apologize, she won't talk to him anymore.", "Unless he apologizes, she will talk to him anymore."],
+            ["If you don't wear a coat, you will catch a chill.", "Nếu bạn không mặc áo khoác, bạn sẽ bị nhiễm lạnh.", "Unless you wear a coat, you will catch a chill.", "Unless you don't wear a coat, you will catch a chill.", "Unless you wear a coat, you won't catch a chill.", "Unless you wore a coat, you will catch a chill."],
+            ["If we don't protect the forests, many animals will lose their habitats.", "Nếu chúng ta không bảo vệ rừng, nhiều loài động vật sẽ mất môi trường sống.", "Unless we protect the forests, many animals will lose their habitats.", "Unless we don't protect the forests, many animals will lose their habitats.", "Unless we protect the forests, many animals won't lose their habitats.", "Unless we protects the forests, many animals will lose habitats."],
+            ["If Tom doesn't finish his homework, he can't play video games.", "Nếu Tom không làm xong bài tập, cậu ấy không thể chơi điện tử.", "Unless Tom finishes his homework, he can't play video games.", "Unless Tom finish his homework, he can't play video games.", "Unless Tom doesn't finish his homework, he can't play video games.", "Unless Tom finishes his homework, he can play video games."],
+            ["If you aren't 18 years old, you can't drive a car.", "Nếu bạn chưa đủ 18 tuổi, bạn không thể lái xe ô tô.", "Unless you are 18 years old, you can't drive a car.", "Unless you aren't 18 years old, you can't drive a car.", "Unless you are 18 years old, you can drive a car.", "Unless you be 18 years old, you can't drive a car."],
+            ["If she doesn't take this medicine, she won't feel better.", "Nếu cô ấy không uống thuốc này, cô ấy sẽ không cảm thấy khỏe hơn.", "Unless she takes this medicine, she won't feel better.", "Unless she take this medicine, she won't feel better.", "Unless she doesn't take this medicine, she won't feel better.", "Unless she takes this medicine, she will feel better."],
+            ["If the weather is nice this weekend, we will have a picnic.", "Nếu thời tiết đẹp cuối tuần này, chúng tôi sẽ đi dã ngoại.", "Unless the weather is nice this weekend, we won't have a picnic.", "Unless the weather isn't nice this weekend, we will have a picnic.", "Unless the weather is nice this weekend, we will have a picnic.", "Unless the weather is bad this weekend, we won't have a picnic."],
+            ["If you have a ticket, you can enter the concert hall.", "Nếu bạn có vé, bạn có thể vào hội trường hòa nhạc.", "Unless you have a ticket, you can't enter the concert hall.", "Unless you don't have a ticket, you can enter the concert hall.", "Unless you have a ticket, you can enter the concert hall.", "Unless you has a ticket, you can't enter the concert hall."],
+            ["If he doesn't work harder, he will lose his job.", "Nếu anh ấy không làm việc chăm chỉ hơn, anh ấy sẽ mất việc.", "Unless he works harder, he will lose his job.", "Unless he work harder, he will lose his job.", "Unless he doesn't work harder, he will lose his job.", "Unless he works harder, he won't lose his job."],
+            ["If you don't water these seeds, they won't grow.", "Nếu bạn không tưới những hạt giống này, chúng sẽ không nảy mầm.", "Unless you water these seeds, they won't grow.", "Unless you don't water these seeds, they won't grow.", "Unless you water these seeds, they will grow.", "Unless you waters these seeds, they won't grow."],
+            ["If Lan doesn't wake up early, she will miss the school bus.", "Nếu Lan không dậy sớm, cô ấy sẽ lỡ xe buýt trường.", "Unless Lan wakes up early, she will miss the school bus.", "Unless Lan wake up early, she will miss the school bus.", "Unless Lan doesn't wake up early, she will miss the school bus.", "Unless Lan wakes up early, she won't miss the school bus."],
+            ["If you don't tell me what is wrong, I can't help you.", "Nếu bạn không nói cho tôi biết chuyện gì, tôi không thể giúp bạn.", "Unless you tell me what is wrong, I can't help you.", "Unless you don't tell me what is wrong, I can't help you.", "Unless you tell me what is wrong, I can help you.", "Unless you tells me what is wrong, I can't help you."],
+            ["If we don't leave now, we will get caught in the rush hour.", "Nếu chúng ta không đi ngay bây giờ, chúng ta sẽ kẹt vào giờ cao điểm.", "Unless we leave now, we will get caught in the rush hour.", "Unless we don't leave now, we will get caught in the rush hour.", "Unless we leave now, we won't get caught in the rush hour.", "Unless we leaves now, we will get caught in the rush hour."],
+            ["If he doesn't stop eating sweets, he will have bad teeth.", "Nếu cậu ấy không ngừng ăn đồ ngọt, cậu ấy sẽ bị sâu răng.", "Unless he stops eating sweets, he will have bad teeth.", "Unless he stop eating sweets, he will have bad teeth.", "Unless he doesn't stop eating sweets, he will have bad teeth.", "Unless he stops eating sweets, he won't have bad teeth."],
+            ["If you practice regularly, you will speak English fluently.", "Nếu bạn luyện tập thường xuyên, bạn sẽ nói tiếng Anh trôi chảy.", "Unless you practice regularly, you won't speak English fluently.", "Unless you don't practice regularly, you will speak English fluently.", "Unless you practice regularly, you will speak English fluently.", "Unless you practices regularly, you won't speak English fluently."],
+            ["If my parents don't agree, I won't join the school trip.", "Nếu bố mẹ tôi không đồng ý, tôi sẽ không tham gia chuyến đi của trường.", "Unless my parents agree, I won't join the school trip.", "Unless my parents agrees, I won't join the school trip.", "Unless my parents don't agree, I won't join the school trip.", "Unless my parents agree, I will join the school trip."],
+            ["If the bus doesn't arrive soon, we will take a taxi.", "Nếu xe buýt không đến sớm, chúng tôi sẽ bắt taxi.", "Unless the bus arrives soon, we will take a taxi.", "Unless the bus arrive soon, we will take a taxi.", "Unless the bus doesn't arrive soon, we will take a taxi.", "Unless the bus arrives soon, we won't take a taxi."],
+            ["If she doesn't wear glasses, she can't see the board clearly.", "Nếu cô ấy không đeo kính, cô ấy không thể nhìn rõ bảng.", "Unless she wears glasses, she can't see the board clearly.", "Unless she wear glasses, she can't see the board clearly.", "Unless she doesn't wear glasses, she can't see the board clearly.", "Unless she wears glasses, she can see the board clearly."],
+            ["If you don't save your work, you will lose everything.", "Nếu bạn không lưu bài làm, bạn sẽ mất tất cả.", "Unless you save your work, you will lose everything.", "Unless you don't save your work, you will lose everything.", "Unless you save your work, you won't lose everything.", "Unless you saves your work, you will lose everything."],
+            ["If it isn't too cold, we will go swimming in the sea.", "Nếu trời không quá lạnh, chúng tôi sẽ đi bơi ở biển.", "Unless it is too cold, we will go swimming in the sea.", "Unless it isn't too cold, we will go swimming in the sea.", "Unless it is too cold, we won't go swimming in the sea.", "Unless it be too cold, we will go swimming in the sea."],
+            ["If Nam doesn't pass this test, his parents will be disappointed.", "Nếu Nam không vượt qua bài kiểm tra này, bố mẹ cậu ấy sẽ thất vọng.", "Unless Nam passes this test, his parents will be disappointed.", "Unless Nam pass this test, his parents will be disappointed.", "Unless Nam doesn't pass this test, his parents will be disappointed.", "Unless Nam passes this test, his parents won't be disappointed."],
+            ["If you don't speak slowly, he won't understand you.", "Nếu bạn không nói chậm, anh ấy sẽ không hiểu bạn.", "Unless you speak slowly, he won't understand you.", "Unless you don't speak slowly, he won't understand you.", "Unless you speak slowly, he will understand you.", "Unless you speaks slowly, he won't understand you."],
+            ["If they don't build a new bridge, traffic jams will continue.", "Nếu họ không xây cầu mới, nạn kẹt xe sẽ tiếp diễn.", "Unless they build a new bridge, traffic jams will continue.", "Unless they don't build a new bridge, traffic jams will continue.", "Unless they build a new bridge, traffic jams won't continue.", "Unless they builds a new bridge, traffic jams will continue."],
+            ["If she studies hard, she will win the scholarship.", "Nếu cô ấy học chăm chỉ, cô ấy sẽ giành được học bổng.", "Unless she studies hard, she won't win the scholarship.", "Unless she study hard, she won't win the scholarship.", "Unless she doesn't study hard, she will win the scholarship.", "Unless she studies hard, she will win the scholarship."],
+            ["If you don't keep quiet, you will have to leave the room.", "Nếu bạn không giữ im lặng, bạn sẽ phải rời khỏi phòng.", "Unless you keep quiet, you will have to leave the room.", "Unless you don't keep quiet, you will have to leave the room.", "Unless you keep quiet, you won't have to leave the room.", "Unless you keeps quiet, you will have to leave the room."],
+            ["If he doesn't drive more slowly, he will crash into that tree.", "Nếu anh ấy không lái chậm lại, anh ấy sẽ đâm vào cái cây đó.", "Unless he drives more slowly, he will crash into that tree.", "Unless he drive more slowly, he will crash into that tree.", "Unless he doesn't drive more slowly, he will crash into that tree.", "Unless he drives more slowly, he won't crash into that tree."],
+            ["If you don't put the ice cream in the freezer, it will melt.", "Nếu bạn không bỏ kem vào tủ đông, nó sẽ tan chảy.", "Unless you put the ice cream in the freezer, it will melt.", "Unless you don't put the ice cream in the freezer, it will melt.", "Unless you put the ice cream in the freezer, it won't melt.", "Unless you puts the ice cream in the freezer, it will melt."],
+            ["If Hoa doesn't finish her chores, she can't go out with friends.", "Nếu Hoa không làm xong việc nhà, cô ấy không thể đi chơi với bạn.", "Unless Hoa finishes her chores, she can't go out with friends.", "Unless Hoa finish her chores, she can't go out with friends.", "Unless Hoa doesn't finish her chores, she can't go out with friends.", "Unless Hoa finishes her chores, she can go out with friends."],
+            ["If we don't reduce plastic waste, marine life will suffer.", "Nếu chúng ta không giảm rác thải nhựa, sinh vật biển sẽ chịu hậu quả.", "Unless we reduce plastic waste, marine life will suffer.", "Unless we don't reduce plastic waste, marine life will suffer.", "Unless we reduce plastic waste, marine life won't suffer.", "Unless we reduces plastic waste, marine life will suffer."],
+            ["If you don't have a passport, you can't travel abroad.", "Nếu bạn không có hộ chiếu, bạn không thể đi du lịch nước ngoài.", "Unless you have a passport, you can't travel abroad.", "Unless you don't have a passport, you can't travel abroad.", "Unless you have a passport, you can travel abroad.", "Unless you has a passport, you can't travel abroad."],
+            ["If the teacher doesn't explain it again, I won't understand.", "Nếu giáo viên không giảng lại, tôi sẽ không hiểu.", "Unless the teacher explains it again, I won't understand.", "Unless the teacher explain it again, I won't understand.", "Unless the teacher doesn't explain it again, I won't understand.", "Unless the teacher explains it again, I will understand."],
+            ["If you eat healthy food, you will stay strong.", "Nếu bạn ăn thực phẩm lành mạnh, bạn sẽ luôn khỏe mạnh.", "Unless you eat healthy food, you won't stay strong.", "Unless you don't eat healthy food, you will stay strong.", "Unless you eat healthy food, you will stay strong.", "Unless you eats healthy food, you won't stay strong."],
+            ["If he doesn't pay the rent, the landlord will evict him.", "Nếu anh ấy không trả tiền thuê nhà, chủ nhà sẽ đuổi anh ấy đi.", "Unless he pays the rent, the landlord will evict him.", "Unless he pay the rent, the landlord will evict him.", "Unless he doesn't pay the rent, the landlord will evict him.", "Unless he pays the rent, the landlord won't evict him."],
+            ["If they don't start early, they won't reach the summit by noon.", "Nếu họ không xuất phát sớm, họ sẽ không lên tới đỉnh núi trước buổi trưa.", "Unless they start early, they won't reach the summit by noon.", "Unless they don't start early, they won't reach the summit by noon.", "Unless they start early, they will reach the summit by noon.", "Unless they starts early, they won't reach the summit by noon."],
+            ["If she doesn't bring a map, she will lose her way.", "Nếu cô ấy không mang bản đồ, cô ấy sẽ bị lạc đường.", "Unless she brings a map, she will lose her way.", "Unless she bring a map, she will lose her way.", "Unless she doesn't bring a map, she will lose her way.", "Unless she brings a map, she won't lose her way."],
+            ["If you aren't careful, you will break that expensive vase.", "Nếu bạn không cẩn thận, bạn sẽ làm vỡ chiếc bình đắt tiền đó.", "Unless you are careful, you will break that expensive vase.", "Unless you aren't careful, you will break that expensive vase.", "Unless you be careful, you will break that expensive vase.", "Unless you are careful, you won't break that expensive vase."],
+            ["If my brother doesn't help me, I can't fix this computer.", "Nếu anh trai tôi không giúp tôi, tôi không thể sửa chiếc máy tính này.", "Unless my brother helps me, I can't fix this computer.", "Unless my brother help me, I can't fix this computer.", "Unless my brother doesn't help me, I can't fix this computer.", "Unless my brother helps me, I can fix this computer."],
+            ["If we don't save electricity, our monthly bill will be huge.", "Nếu chúng ta không tiết kiệm điện, hóa đơn hàng tháng sẽ rất lớn.", "Unless we save electricity, our monthly bill will be huge.", "Unless we don't save electricity, our monthly bill will be huge.", "Unless we save electricity, our monthly bill won't be huge.", "Unless we saves electricity, our monthly bill will be huge."],
+            ["If the rain doesn't stop, we won't be able to play football.", "Nếu mưa không tạnh, chúng tôi sẽ không thể chơi bóng đá.", "Unless the rain stops, we won't be able to play football.", "Unless the rain stop, we won't be able to play football.", "Unless the rain doesn't stop, we won't be able to play football.", "Unless the rain stops, we will be able to play football."],
+            ["If you don't listen to my advice, you will get into trouble.", "Nếu bạn không nghe lời khuyên của tôi, bạn sẽ gặp rắc rối.", "Unless you listen to my advice, you will get into trouble.", "Unless you don't listen to my advice, you will get into trouble.", "Unless you listen to my advice, you won't get into trouble.", "Unless you listens to my advice, you will get into trouble."],
+            ["If she has enough money, she will buy a new bicycle.", "Nếu cô ấy có đủ tiền, cô ấy sẽ mua một chiếc xe đạp mới.", "Unless she has enough money, she won't buy a new bicycle.", "Unless she have enough money, she won't buy a new bicycle.", "Unless she doesn't have enough money, she will buy a new bicycle.", "Unless she has enough money, she will buy a new bicycle."],
+            ["If he doesn't wear a helmet, he will be fined by the police.", "Nếu anh ấy không đội mũ bảo hiểm, anh ấy sẽ bị cảnh sát phạt.", "Unless he wears a helmet, he will be fined by the police.", "Unless he wear a helmet, he will be fined by the police.", "Unless he doesn't wear a helmet, he will be fined by the police.", "Unless he wears a helmet, he won't be fined by the police."],
+            ["If you don't book in advance, you won't get a good table.", "Nếu bạn không đặt trước, bạn sẽ không có bàn đẹp.", "Unless you book in advance, you won't get a good table.", "Unless you don't book in advance, you won't get a good table.", "Unless you book in advance, you will get a good table.", "Unless you books in advance, you won't get a good table."],
+            ["If Mai doesn't practice speaking, she won't pass the oral test.", "Nếu Mai không luyện nói, cô ấy sẽ không đỗ bài thi vấn đáp.", "Unless Mai practices speaking, she won't pass the oral test.", "Unless Mai practice speaking, she won't pass the oral test.", "Unless Mai doesn't practice speaking, she won't pass the oral test.", "Unless Mai practices speaking, she will pass the oral test."],
+            ["If they don't clean the beach, tourists won't visit it anymore.", "Nếu họ không dọn sạch bãi biển, du khách sẽ không đến thăm nữa.", "Unless they clean the beach, tourists won't visit it anymore.", "Unless they don't clean the beach, tourists won't visit it anymore.", "Unless they clean the beach, tourists will visit it anymore.", "Unless they cleans the beach, tourists won't visit it anymore."],
+            ["If you don't take notes, you will forget everything he says.", "Nếu bạn không ghi chép, bạn sẽ quên mọi thứ anh ấy nói.", "Unless you take notes, you will forget everything he says.", "Unless you don't take notes, you will forget everything he says.", "Unless you take notes, you won't forget everything he says.", "Unless you takes notes, you will forget everything he says."]
+        ];
+
+        // Dữ liệu 50 câu DẠNG 4: UNLESS -> IF
+        const rawType4 = [
+            ["Unless you study harder, you will fail the exam.", "Trừ khi bạn học chăm chỉ hơn, bạn sẽ trượt kỳ thi.", "If you don't study harder, you will fail the exam.", "If you study harder, you will fail the exam.", "If you doesn't study harder, you will fail the exam.", "If you don't study harder, you won't fail the exam."],
+            ["Unless it rains, we will go for a walk in the park.", "Trừ khi trời mưa, chúng tôi sẽ đi dạo trong công viên.", "If it doesn't rain, we will go for a walk in the park.", "If it don't rain, we will go for a walk in the park.", "If it rains, we will go for a walk in the park.", "If it doesn't rain, we won't go for a walk in the park."],
+            ["Unless she hurries up, she will miss the flight.", "Trừ khi cô ấy nhanh lên, cô ấy sẽ lỡ chuyến bay.", "If she doesn't hurry up, she will miss the flight.", "If she don't hurry up, she will miss the flight.", "If she hurries up, she will miss the flight.", "If she doesn't hurries up, she will miss the flight."],
+            ["Unless you water these flowers, they will die soon.", "Trừ khi bạn tưới những bông hoa này, chúng sẽ sớm chết.", "If you don't water these flowers, they will die soon.", "If you water these flowers, they will die soon.", "If you doesn't water these flowers, they will die soon.", "If you don't water these flowers, they won't die soon."],
+            ["Unless he apologizes to her, she won't forgive him.", "Trừ khi anh ấy xin lỗi cô ấy, cô ấy sẽ không tha thứ cho anh ấy.", "If he doesn't apologize to her, she won't forgive him.", "If he don't apologize to her, she won't forgive him.", "If he apologizes to her, she won't forgive him.", "If he doesn't apologizes to her, she won't forgive him."],
+            ["Unless you are careful, you will fall off the ladder.", "Trừ khi bạn cẩn thận, bạn sẽ ngã khỏi thang.", "If you aren't careful, you will fall off the ladder.", "If you don't be careful, you will fall off the ladder.", "If you are careful, you will fall off the ladder.", "If you aren't careful, you won't fall off the ladder."],
+            ["Unless they leave right now, they will be stuck in traffic.", "Trừ khi họ rời đi ngay bây giờ, họ sẽ bị kẹt xe.", "If they don't leave right now, they will be stuck in traffic.", "If they leave right now, they will be stuck in traffic.", "If they doesn't leave right now, they will be stuck in traffic.", "If they don't leave right now, they won't be stuck in traffic."],
+            ["Unless we protect endangered species, they will disappear forever.", "Trừ khi chúng ta bảo vệ các loài có nguy cơ tuyệt chủng, chúng sẽ biến mất mãi mãi.", "If we don't protect endangered species, they will disappear forever.", "If we protect endangered species, they will disappear forever.", "If we doesn't protect endangered species, they will disappear forever.", "If we don't protect endangered species, they won't disappear forever."],
+            ["Unless Tom finishes his work, he can't go home early.", "Trừ khi Tom hoàn thành công việc, anh ấy không thể về nhà sớm.", "If Tom doesn't finish his work, he can't go home early.", "If Tom don't finish his work, he can't go home early.", "If Tom finishes his work, he can't go home early.", "If Tom doesn't finishes his work, he can't go home early."],
+            ["Unless you have a valid ticket, you cannot board the train.", "Trừ khi bạn có vé hợp lệ, bạn không thể lên tàu.", "If you don't have a valid ticket, you cannot board the train.", "If you have a valid ticket, you cannot board the train.", "If you doesn't have a valid ticket, you cannot board the train.", "If you don't have a valid ticket, you can board the train."],
+            ["Unless she takes the medicine, her fever won't go down.", "Trừ khi cô ấy uống thuốc, cơn sốt của cô ấy sẽ không hạ.", "If she doesn't take the medicine, her fever won't go down.", "If she don't take the medicine, her fever won't go down.", "If she takes the medicine, her fever won't go down.", "If she doesn't takes the medicine, her fever won't go down."],
+            ["Unless you wear warm clothes, you will catch a cold.", "Trừ khi bạn mặc quần áo ấm, bạn sẽ bị cảm lạnh.", "If you don't wear warm clothes, you will catch a cold.", "If you wear warm clothes, you will catch a cold.", "If you doesn't wear warm clothes, you will catch a cold.", "If you don't wear warm clothes, you won't catch a cold."],
+            ["Unless he drives carefully, he will cause an accident.", "Trừ khi anh ấy lái xe cẩn thận, anh ấy sẽ gây tai nạn.", "If he doesn't drive carefully, he will cause an accident.", "If he don't drive carefully, he will cause an accident.", "If he drives carefully, he will cause an accident.", "If he doesn't drives carefully, he will cause an accident."],
+            ["Unless we save water, we will face a drought in summer.", "Trừ khi chúng ta tiết kiệm nước, chúng ta sẽ đối mặt với hạn hán vào mùa hè.", "If we don't save water, we will face a drought in summer.", "If we save water, we will face a drought in summer.", "If we doesn't save water, we will face a drought in summer.", "If we don't save water, we won't face a drought in summer."],
+            ["Unless Lan practices English daily, she won't improve.", "Trừ khi Lan luyện tiếng Anh hàng ngày, cô ấy sẽ không tiến bộ.", "If Lan doesn't practice English daily, she won't improve.", "If Lan don't practice English daily, she won't improve.", "If Lan practices English daily, she won't improve.", "If Lan doesn't practices English daily, she won't improve."],
+            ["Unless you tell me the truth, I won't help you.", "Trừ khi bạn nói cho tôi sự thật, tôi sẽ không giúp bạn.", "If you don't tell me the truth, I won't help you.", "If you tell me the truth, I won't help you.", "If you doesn't tell me the truth, I won't help you.", "If you don't tell me the truth, I will help you."],
+            ["Unless the bus comes soon, we will walk to school.", "Trừ khi xe buýt đến sớm, chúng tôi sẽ đi bộ đến trường.", "If the bus doesn't come soon, we will walk to school.", "If the bus don't come soon, we will walk to school.", "If the bus comes soon, we will walk to school.", "If the bus doesn't comes soon, we will walk to school."],
+            ["Unless he stops eating fast food, he will become obese.", "Trừ khi cậu ấy ngừng ăn đồ ăn nhanh, cậu ấy sẽ bị béo phì.", "If he doesn't stop eating fast food, he will become obese.", "If he don't stop eating fast food, he will become obese.", "If he stops eating fast food, he will become obese.", "If he doesn't stops eating fast food, he will become obese."],
+            ["Unless you listen carefully, you won't understand the instructions.", "Trừ khi bạn nghe kỹ, bạn sẽ không hiểu hướng dẫn.", "If you don't listen carefully, you won't understand the instructions.", "If you listen carefully, you won't understand the instructions.", "If you doesn't listen carefully, you won't understand the instructions.", "If you don't listen carefully, you will understand the instructions."],
+            ["Unless my father agrees, I can't go camping with my class.", "Trừ khi bố tôi đồng ý, tôi không thể đi cắm trại với lớp.", "If my father doesn't agree, I can't go camping with my class.", "If my father don't agree, I can't go camping with my class.", "If my father agrees, I can't go camping with my class.", "If my father doesn't agrees, I can't go camping with my class."],
+            ["Unless you lock your bike, someone will steal it.", "Trừ khi bạn khóa xe đạp, ai đó sẽ lấy trộm nó.", "If you don't lock your bike, someone will steal it.", "If you lock your bike, someone will steal it.", "If you doesn't lock your bike, someone will steal it.", "If you don't lock your bike, someone won't steal it."],
+            ["Unless she wears a hat, she will get a headache in the sun.", "Trừ khi cô ấy đội mũ, cô ấy sẽ bị đau đầu dưới nắng.", "If she doesn't wear a hat, she will get a headache in the sun.", "If she don't wear a hat, she will get a headache in the sun.", "If she wears a hat, she will get a headache in the sun.", "If she doesn't wears a hat, she will get a headache in the sun."],
+            ["Unless you save your file, you will lose all your work.", "Trừ khi bạn lưu tệp của mình, bạn sẽ mất toàn bộ bài làm.", "If you don't save your file, you will lose all your work.", "If you save your file, you will lose all your work.", "If you doesn't save your file, you will lose all your work.", "If you don't save your file, you won't lose all your work."],
+            ["Unless it is sunny tomorrow, we won't go to the beach.", "Trừ khi ngày mai trời nắng, chúng tôi sẽ không đi biển.", "If it isn't sunny tomorrow, we won't go to the beach.", "If it doesn't be sunny tomorrow, we won't go to the beach.", "If it is sunny tomorrow, we won't go to the beach.", "If it isn't sunny tomorrow, we will go to the beach."],
+            ["Unless Nam passes the exam, he won't get a new bike.", "Trừ khi Nam đỗ kỳ thi, cậu ấy sẽ không được mua xe đạp mới.", "If Nam doesn't pass the exam, he won't get a new bike.", "If Nam don't pass the exam, he won't get a new bike.", "If Nam passes the exam, he won't get a new bike.", "If Nam doesn't passes the exam, he won't get a new bike."],
+            ["Unless you speak louder, nobody will hear you.", "Trừ khi bạn nói to hơn, sẽ không ai nghe thấy bạn.", "If you don't speak louder, nobody will hear you.", "If you speak louder, nobody will hear you.", "If you doesn't speak louder, nobody will hear you.", "If you don't speak louder, everybody will hear you."],
+            ["Unless they clean the river, the fish will die.", "Trừ khi họ làm sạch dòng sông, cá sẽ chết.", "If they don't clean the river, the fish will die.", "If they clean the river, the fish will die.", "If they doesn't clean the river, the fish will die.", "If they don't clean the river, the fish won't die."],
+            ["Unless you set an alarm, you will wake up late.", "Trừ khi bạn đặt báo thức, bạn sẽ thức dậy muộn.", "If you don't set an alarm, you will wake up late.", "If you set an alarm, you will wake up late.", "If you doesn't set an alarm, you will wake up late.", "If you don't set an alarm, you won't wake up late."],
+            ["Unless she invites me, I won't attend her birthday party.", "Trừ khi cô ấy mời tôi, tôi sẽ không dự tiệc sinh nhật của cô ấy.", "If she doesn't invite me, I won't attend her birthday party.", "If she don't invite me, I won't attend her birthday party.", "If she invites me, I won't attend her birthday party.", "If she doesn't invites me, I won't attend her birthday party."],
+            ["Unless he works harder, he won't get a promotion.", "Trừ khi anh ấy làm việc chăm chỉ hơn, anh ấy sẽ không được thăng chức.", "If he doesn't work harder, he won't get a promotion.", "If he don't work harder, he won't get a promotion.", "If he works harder, he won't get a promotion.", "If he doesn't works harder, he won't get a promotion."],
+            ["Unless you put milk in the fridge, it will spoil.", "Trừ khi bạn bỏ sữa vào tủ lạnh, nó sẽ bị hỏng.", "If you don't put milk in the fridge, it will spoil.", "If you put milk in the fridge, it will spoil.", "If you doesn't put milk in the fridge, it will spoil.", "If you don't put milk in the fridge, it won't spoil."],
+            ["Unless Hoa finishes her homework, she can't watch TV.", "Trừ khi Hoa làm xong bài tập về nhà, cô ấy không thể xem TV.", "If Hoa doesn't finish her homework, she can't watch TV.", "If Hoa don't finish her homework, she can't watch TV.", "If Hoa finishes her homework, she can't watch TV.", "If Hoa doesn't finishes her homework, she can't watch TV."],
+            ["Unless we plant more trees, air pollution will get worse.", "Trừ khi chúng ta trồng thêm cây, ô nhiễm không khí sẽ tệ hơn.", "If we don't plant more trees, air pollution will get worse.", "If we plant more trees, air pollution will get worse.", "If we doesn't plant more trees, air pollution will get worse.", "If we don't plant more trees, air pollution won't get worse."],
+            ["Unless you bring an umbrella, you will get soaked.", "Trừ khi bạn mang theo ô, bạn sẽ bị ướt sũng.", "If you don't bring an umbrella, you will get soaked.", "If you bring an umbrella, you will get soaked.", "If you doesn't bring an umbrella, you will get soaked.", "If you don't bring an umbrella, you won't get soaked."],
+            ["Unless the teacher explains it clearly, students won't understand.", "Trừ khi giáo viên giải thích rõ ràng, học sinh sẽ không hiểu.", "If the teacher doesn't explain it clearly, students won't understand.", "If the teacher don't explain it clearly, students won't understand.", "If the teacher explains it clearly, students won't understand.", "If the teacher doesn't explains it clearly, students won't understand."],
+            ["Unless you exercise regularly, you won't be healthy.", "Trừ khi bạn tập thể dục thường xuyên, bạn sẽ không khỏe mạnh.", "If you don't exercise regularly, you won't be healthy.", "If you exercise regularly, you won't be healthy.", "If you doesn't exercise regularly, you won't be healthy.", "If you don't exercise regularly, you will be healthy."],
+            ["Unless he pays the fine, he will be in serious trouble.", "Trừ khi anh ấy nộp phạt, anh ấy sẽ gặp rắc rối lớn.", "If he doesn't pay the fine, he will be in serious trouble.", "If he don't pay the fine, he will be in serious trouble.", "If he pays the fine, he will be in serious trouble.", "If he doesn't pays the fine, he will be in serious trouble."],
+            ["Unless they hurry, they won't catch the last train.", "Trừ khi họ nhanh lên, họ sẽ không bắt kịp chuyến tàu cuối.", "If they don't hurry, they won't catch the last train.", "If they hurry, they won't catch the last train.", "If they doesn't hurry, they won't catch the last train.", "If they don't hurry, they will catch the last train."],
+            ["Unless she brings a map, she will get lost in the city.", "Trừ khi cô ấy mang bản đồ, cô ấy sẽ bị lạc trong thành phố.", "If she doesn't bring a map, she will get lost in the city.", "If she don't bring a map, she will get lost in the city.", "If she brings a map, she will get lost in the city.", "If she doesn't brings a map, she will get lost in the city."],
+            ["Unless you are polite, people won't respect you.", "Trừ khi bạn lịch sự, mọi người sẽ không tôn trọng bạn.", "If you aren't polite, people won't respect you.", "If you don't be polite, people won't respect you.", "If you are polite, people won't respect you.", "If you aren't polite, people will respect you."],
+            ["Unless my brother helps me, I won't finish this model.", "Trừ khi anh trai tôi giúp tôi, tôi sẽ không hoàn thành mô hình này.", "If my brother doesn't help me, I won't finish this model.", "If my brother don't help me, I won't finish this model.", "If my brother helps me, I won't finish this model.", "If my brother doesn't helps me, I won't finish this model."],
+            ["Unless we turn off unused lights, we will waste energy.", "Trừ khi chúng ta tắt đèn không dùng đến, chúng ta sẽ lãng phí năng lượng.", "If we don't turn off unused lights, we will waste energy.", "If we turn off unused lights, we will waste energy.", "If we doesn't turn off unused lights, we will waste energy.", "If we don't turn off unused lights, we won't waste energy."],
+            ["Unless the storm stops, the boats can't leave the harbor.", "Trừ khi cơn bão dừng lại, tàu thuyền không thể rời cảng.", "If the storm doesn't stop, the boats can't leave the harbor.", "If the storm don't stop, the boats can't leave the harbor.", "If the storm stops, the boats can't leave the harbor.", "If the storm doesn't stops, the boats can't leave the harbor."],
+            ["Unless you follow the recipe, the cake won't taste good.", "Trừ khi bạn làm theo công thức, chiếc bánh sẽ không ngon.", "If you don't follow the recipe, the cake won't taste good.", "If you follow the recipe, the cake won't taste good.", "If you doesn't follow the recipe, the cake won't taste good.", "If you don't follow the recipe, the cake will taste good."],
+            ["Unless she saves money, she won't be able to buy a phone.", "Trừ khi cô ấy tiết kiệm tiền, cô ấy sẽ không thể mua điện thoại.", "If she doesn't save money, she won't be able to buy a phone.", "If she don't save money, she won't be able to buy a phone.", "If she saves money, she won't be able to buy a phone.", "If she doesn't saves money, she won't be able to buy a phone."],
+            ["Unless he wears a helmet, he can't ride his motorbike.", "Trừ khi anh ấy đội mũ bảo hiểm, anh ấy không thể đi xe máy.", "If he doesn't wear a helmet, he can't ride his motorbike.", "If he don't wear a helmet, he can't ride his motorbike.", "If he wears a helmet, he can't ride his motorbike.", "If he doesn't wears a helmet, he can't ride his motorbike."],
+            ["Unless you book tickets early, you won't get seats.", "Trừ khi bạn đặt vé sớm, bạn sẽ không có chỗ ngồi.", "If you don't book tickets early, you won't get seats.", "If you book tickets early, you won't get seats.", "If you doesn't book tickets early, you won't get seats.", "If you don't book tickets early, you will get seats."],
+            ["Unless Mai reviews her notes, she will forget the lesson.", "Trừ khi Mai ôn lại ghi chép, cô ấy sẽ quên bài học.", "If Mai doesn't review her notes, she will forget the lesson.", "If Mai don't review her notes, she will forget the lesson.", "If Mai reviews her notes, she will forget the lesson.", "If Mai doesn't reviews her notes, she will forget the lesson."],
+            ["Unless they recycle paper, many trees will be cut down.", "Trừ khi họ tái chế giấy, nhiều cây xanh sẽ bị đốn hạ.", "If they don't recycle paper, many trees will be cut down.", "If they recycle paper, many trees will be cut down.", "If they doesn't recycle paper, many trees will be cut down.", "If they don't recycle paper, many trees won't be cut down."],
+            ["Unless you listen to the weather forecast, you may get caught in rain.", "Trừ khi bạn nghe dự báo thời tiết, bạn có thể bị mắc mưa.", "If you don't listen to the weather forecast, you may get caught in rain.", "If you listen to the weather forecast, you may get caught in rain.", "If you doesn't listen to the weather forecast, you may get caught in rain.", "If you don't listen to the weather forecast, you may not get caught in rain."]
+        ];
+
+        // Hàm tạo bộ 200 câu hỏi hoàn chỉnh với vị trí đáp án đúng phân bố đều A, B, C, D
+        function buildQuestionBank() {
+            const allRaw = [rawType1, rawType2, rawType3, rawType4];
+            const explanations = [
+                "Chuyển câu mệnh lệnh với 'OR' sang câu điều kiện 'IF': Mệnh đề trước OR đổi sang thể phủ định ở thì hiện tại đơn (If + S + don't/doesn't/aren't...), giữ nguyên mệnh đề sau OR.",
+                "Chuyển 'OR' sang 'UNLESS': Vì Unless mang nghĩa phủ định ('Trừ khi / Nếu không'), ta giữ động từ ở mệnh đề điều kiện ở thể khẳng định hiện tại đơn (Unless + S + V1/s/es), giữ nguyên vế sau.",
+                "Chuyển 'IF' sang 'UNLESS': Thay 'If + phủ định' bằng 'Unless + khẳng định' (chia đúng ngôi thứ 3 số ít nếu cần) và giữ nguyên vế chính.",
+                "Chuyển 'UNLESS' sang 'IF': Thay 'Unless + khẳng định' bằng 'If + phủ định' (don't / doesn't / isn't / aren't + V0) và giữ nguyên mệnh đề chính."
+            ];
+
+            const bank = [];
+            let globalId = 0;
+
+            allRaw.forEach((group, catIdx) => {
+                group.forEach((item, qIdx) => {
+                    const [original, vi, correct, d1, d2, d3] = item;
+                    // Phân bố vị trí đáp án đúng đồng đều theo công thức xác định nhưng đa dạng
+                    const targetPos = (globalId * 3 + catIdx) % 4; 
+                    const distractors = [d1, d2, d3];
+                    const options = [];
+                    let dPointer = 0;
+
+                    for (let i = 0; i < 4; i++) {
+                        if (i === targetPos) {
+                            options.push(correct);
+                        } else {
+                            options.push(distractors[dPointer++]);
+                        }
+                    }
+
+                    bank.push({
+                        id: globalId,
+                        catId: catIdx,
+                        indexInCat: qIdx, // 0..49
+                        original,
+                        vi,
+                        options,
+                        correctIndex: targetPos,
+                        explanation: explanations[catIdx]
+                    });
+                    globalId++;
+                });
+            });
+
+            return bank;
+        }
+
+        const QUESTIONS = buildQuestionBank();
+
+        // =========================================================================
+        // QUẢN LÝ TRẠNG THÁI ỨNG DỤNG (STATE)
+        // =========================================================================
+        let state = {
+            currentCat: 0,
+            catPositions: [0, 0, 0, 0], // Vị trí câu hiện tại của từng dạng (0..49)
+            answers: {}, // { questionId: { selected: number, checked: boolean, isCorrect: boolean } }
+            showTranslate: false,
+            showGrammar: false,
+            reviewMode: false,
+            reviewList: [], // Danh sách questionId bị sai
+            reviewIndex: 0
+        };
+
+        // Tải tiến trình từ localStorage nếu có
+        function loadProgress() {
+            try {
+                const saved = localStorage.getItem('eng8_rewrite_state_v1');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    state.answers = parsed.answers || {};
+                    state.catPositions = parsed.catPositions || [0, 0, 0, 0];
+                    state.currentCat = parsed.currentCat || 0;
+                }
+            } catch (e) {
+                console.warn("Không thể đọc bộ nhớ tạm:", e);
+            }
+        }
+
+        function saveProgress() {
+            try {
+                localStorage.setItem('eng8_rewrite_state_v1', JSON.stringify({
+                    answers: state.answers,
+                    catPositions: state.catPositions,
+                    currentCat: state.currentCat
+                }));
+            } catch (e) {
+                console.warn("Không thể lưu bộ nhớ tạm:", e);
+            }
+        }
+
+        // Lấy câu hỏi hiện tại đang hiển thị
+        function getCurrentQuestion() {
+            if (state.reviewMode && state.reviewList.length > 0) {
+                const qId = state.reviewList[state.reviewIndex];
+                return QUESTIONS[qId];
+            }
+            const qIndexInCat = state.catPositions[state.currentCat];
+            return QUESTIONS[state.currentCat * 50 + qIndexInCat];
+        }
+
+        // =========================================================================
+        // CẬP NHẬT GIAO DIỆN (RENDER)
+        // =========================================================================
+        function render() {
+            const q = getCurrentQuestion();
+            const cat = CATEGORIES[q.catId];
+            const ansRecord = state.answers[q.id];
+
+            // 1. Cập nhật Tabs 4 dạng
+            for (let i = 0; i < 4; i++) {
+                const tab = document.getElementById(`tab-${i}`);
+                if (i === q.catId && !state.reviewMode) {
+                    tab.className = "py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all border bg-blue-600 text-white border-blue-700 shadow-sm";
+                } else {
+                    tab.className = "py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-bold transition-all border bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100";
+                }
+            }
+
+            // 2. Cập nhật Banner Review
+            const reviewBanner = document.getElementById('review-banner');
+            if (state.reviewMode) {
+                reviewBanner.classList.remove('hidden');
+                document.getElementById('review-count').textContent = state.reviewList.length;
+            } else {
+                reviewBanner.classList.add('hidden');
+            }
+
+            // 3. Số thứ tự câu & Thanh tiến độ
+            const counterEl = document.getElementById('question-counter');
+            const progressBar = document.getElementById('progress-bar');
+            const progressPercent = document.getElementById('progress-percent');
+
+            if (state.reviewMode) {
+                counterEl.textContent = `Câu sai ${state.reviewIndex + 1}/${state.reviewList.length}`;
+                const pct = Math.round(((state.reviewIndex + 1) / state.reviewList.length) * 100);
+                progressBar.style.width = `${pct}%`;
+                progressPercent.textContent = `${pct}%`;
+            } else {
+                counterEl.textContent = `Câu ${q.indexInCat + 1}/50`;
+                // Tính số câu đã hoàn thành trong dạng hiện tại
+                let completedInCat = 0;
+                for (let i = 0; i < 50; i++) {
+                    const id = q.catId * 50 + i;
+                    if (state.answers[id] && state.answers[id].checked) completedInCat++;
+                }
+                const pct = Math.round((completedInCat / 50) * 100);
+                progressBar.style.width = `${Math.max(2, pct)}%`;
+                progressPercent.textContent = `${pct}%`;
+            }
+
+            // 4. Nhãn dạng bài & Câu dẫn
+            document.getElementById('badge-type').textContent = cat.name;
+            document.getElementById('badge-keyword').textContent = `Từ khóa: ${cat.keyword}`;
+            document.getElementById('question-text').textContent = `${q.indexInCat + 1}. ${q.original}`;
+
+            // 5. Dịch & Công thức
+            const translateBox = document.getElementById('translate-box');
+            const btnTranslate = document.getElementById('btn-translate');
+            if (state.showTranslate) {
+                translateBox.classList.remove('hidden');
+                document.getElementById('translate-text').textContent = q.vi;
+                btnTranslate.classList.add('ring-2', 'ring-blue-400', 'bg-blue-50');
+            } else {
+                translateBox.classList.add('hidden');
+                btnTranslate.classList.remove('ring-2', 'ring-blue-400', 'bg-blue-50');
+            }
+
+            const grammarBox = document.getElementById('grammar-box');
+            const btnGrammar = document.getElementById('btn-grammar');
+            if (state.showGrammar) {
+                grammarBox.classList.remove('hidden');
+                document.getElementById('grammar-text').textContent = cat.formula;
+                btnGrammar.classList.add('ring-2', 'ring-amber-400', 'bg-amber-50');
+            } else {
+                grammarBox.classList.add('hidden');
+                btnGrammar.classList.remove('ring-2', 'ring-amber-400', 'bg-amber-50');
+            }
+
+            // 6. Render 4 Phương án A, B, C, D
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                let stateClass = '';
+                let badgeClass = 'bg-slate-100 text-slate-700 border-slate-300';
+
+                if (ansRecord && ansRecord.checked) {
+                    if (idx === q.correctIndex) {
+                        stateClass = 'option-correct';
+                        badgeClass = 'bg-green-600 text-white border-green-700';
+                    } else if (idx === ansRecord.selected && !ansRecord.isCorrect) {
+                        stateClass = 'option-wrong';
+                        badgeClass = 'bg-orange-600 text-white border-orange-700';
+                    }
+                } else if (ansRecord && ansRecord.selected === idx) {
+                    stateClass = 'option-selected';
+                    badgeClass = 'bg-blue-600 text-white border-blue-700';
+                }
+
+                btn.className = `option-btn w-full text-left p-2.5 sm:p-3 rounded-xl flex items-start gap-2.5 text-xs sm:text-sm font-semibold text-slate-800 ${stateClass}`;
+                btn.disabled = !!(ansRecord && ansRecord.checked);
+                btn.onclick = () => handleSelectOption(idx);
+
+                btn.innerHTML = `
+                    <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg border flex items-center justify-center font-extrabold text-xs shrink-0 mt-0.5 ${badgeClass}">
+                        ${letters[idx]}
+                    </span>
+                    <span class="leading-snug pt-0.5">${optText}</span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // 7. Render Phản hồi Đúng / Sai & Giải thích
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackExp = document.getElementById('feedback-explanation');
+
+            if (ansRecord && ansRecord.checked) {
+                feedbackBox.classList.remove('hidden');
+                if (ansRecord.isCorrect) {
+                    feedbackBox.className = "rounded-xl p-3 border text-xs sm:text-sm bg-green-50 border-green-300 text-green-900";
+                    feedbackTitle.innerHTML = `<span class="text-base">🎉</span> <span>CHÍNH XÁC! Bạn làm rất tốt.</span>`;
+                } else {
+                    const correctLetter = letters[q.correctIndex];
+                    feedbackBox.className = "rounded-xl p-3 border text-xs sm:text-sm bg-orange-50 border-orange-300 text-orange-950";
+                    feedbackTitle.innerHTML = `<span class="text-base">⚠️</span> <span>CHƯA ĐÚNG! Đáp án đúng là ${correctLetter}.</span>`;
+                }
+                feedbackExp.textContent = `Giải thích: ${q.explanation}`;
+            } else {
+                feedbackBox.classList.add('hidden');
+            }
+
+            // 8. Cập nhật trạng thái nút BACK / NEXT / CHECK
+            const btnBack = document.getElementById('btn-back');
+            const btnNext = document.getElementById('btn-next');
+            const btnCheck = document.getElementById('btn-check');
+
+            if (state.reviewMode) {
+                btnBack.disabled = state.reviewIndex === 0;
+                btnNext.textContent = state.reviewIndex === state.reviewList.length - 1 ? "HOÀN TẤT ✓" : "NEXT →";
+            } else {
+                btnBack.disabled = q.indexInCat === 0;
+                btnNext.textContent = q.indexInCat === 49 ? "TỔNG KẾT 🏆" : "NEXT →";
+            }
+
+            btnCheck.disabled = !!(ansRecord && ansRecord.checked);
+            if (ansRecord && ansRecord.checked) {
+                btnCheck.classList.add('opacity-50');
+            } else {
+                btnCheck.classList.remove('opacity-50');
+            }
+
+            updateGlobalStats();
+        }
+
+        // Cập nhật bộ đếm Đúng / Sai trên Header
+        function updateGlobalStats() {
+            let correctCount = 0;
+            let wrongCount = 0;
+            Object.values(state.answers).forEach(rec => {
+                if (rec.checked) {
+                    if (rec.isCorrect) correctCount++;
+                    else wrongCount++;
+                }
+            });
+            document.getElementById('stat-correct').textContent = correctCount;
+            document.getElementById('stat-wrong').textContent = wrongCount;
+        }
+
+        // =========================================================================
+        // XỬ LÝ TƯƠNG TÁC NGƯỜI DÙNG
+        // =========================================================================
+
+        // Học sinh nhấn trực tiếp vào 1 phương án A, B, C, D -> Tự động chấm điểm ngay
+        function handleSelectOption(optionIdx) {
+            const q = getCurrentQuestion();
+            // Không cho phép tính điểm nhiều lần trên cùng một câu
+            if (state.answers[q.id] && state.answers[q.id].checked) return;
+
+            const isCorrect = (optionIdx === q.correctIndex);
+            state.answers[q.id] = {
+                selected: optionIdx,
+                checked: true,
+                isCorrect: isCorrect
+            };
+
+            saveProgress();
+            render();
+        }
+
+        // Nút CHECK (dự phòng khi chưa chọn phương án)
+        function checkCurrentAnswer() {
+            const q = getCurrentQuestion();
+            const rec = state.answers[q.id];
+            if (!rec) {
+                showDialog("Chưa chọn đáp án", "Vui lòng nhấn chọn một phương án A, B, C hoặc D trước khi kiểm tra.");
+                return;
+            }
+            if (!rec.checked) {
+                rec.checked = true;
+                rec.isCorrect = (rec.selected === q.correctIndex);
+                saveProgress();
+                render();
+            }
+        }
+
+        // Chuyển đổi giữa 4 dạng bài
+        function selectCategory(catId) {
+            state.reviewMode = false;
+            state.currentCat = catId;
+            saveProgress();
+            render();
+        }
+
+        // Nút BACK
+        function prevQuestion() {
+            if (state.reviewMode) {
+                if (state.reviewIndex > 0) {
+                    state.reviewIndex--;
+                    render();
+                }
+                return;
+            }
+            if (state.catPositions[state.currentCat] > 0) {
+                state.catPositions[state.currentCat]--;
+                saveProgress();
+                render();
+            }
+        }
+
+        // Nút NEXT
+        function nextQuestion() {
+            if (state.reviewMode) {
+                if (state.reviewIndex < state.reviewList.length - 1) {
+                    state.reviewIndex++;
+                    render();
+                } else {
+                    exitReviewMode();
+                }
+                return;
+            }
+            if (state.catPositions[state.currentCat] < 49) {
+                state.catPositions[state.currentCat]++;
+                saveProgress();
+                render();
+            } else {
+                showSummaryModal();
+            }
+        }
+
+        // Bật/tắt Dịch tiếng Việt
+        function toggleTranslate() {
+            state.showTranslate = !state.showTranslate;
+            render();
+        }
+
+        // Bật/tắt Công thức ngữ pháp
+        function toggleGrammar() {
+            state.showGrammar = !state.showGrammar;
+            render();
+        }
+
+        // Chế độ REVIEW xem lại các câu làm sai
+        function startReviewWrong() {
+            const wrongIds = [];
+            QUESTIONS.forEach(q => {
+                const rec = state.answers[q.id];
+                if (rec && rec.checked && !rec.isCorrect) {
+                    wrongIds.push(q.id);
+                }
+            });
+
+            if (wrongIds.length === 0) {
+                showDialog("Tuyệt vời!", "Bạn chưa có câu làm sai nào để xem lại. Hãy tiếp tục luyện tập nhé!");
+                return;
+            }
+
+            state.reviewMode = true;
+            state.reviewList = wrongIds;
+            state.reviewIndex = 0;
+            render();
+        }
+
+        function exitReviewMode() {
+            state.reviewMode = false;
+            render();
+        }
+
+        // =========================================================================
+        // MODAL TỔNG KẾT & HỘP THOẠI XÁC NHẬN
+        // =========================================================================
+        function showSummaryModal() {
+            let totalCorrect = 0;
+            let totalWrong = 0;
+            let totalAnswered = 0;
+
+            const breakdownEl = document.getElementById('category-breakdown');
+            breakdownEl.innerHTML = '';
+
+            CATEGORIES.forEach(cat => {
+                let cCorrect = 0;
+                let cDone = 0;
+                for (let i = 0; i < 50; i++) {
+                    const id = cat.id * 50 + i;
+                    const rec = state.answers[id];
+                    if (rec && rec.checked) {
+                        cDone++;
+                        totalAnswered++;
+                        if (rec.isCorrect) {
+                            cCorrect++;
+                            totalCorrect++;
+                        } else {
+                            totalWrong++;
+                        }
+                    }
+                }
+
+                const row = document.createElement('div');
+                row.className = "flex items-center justify-between bg-white px-2.5 py-1.5 rounded-lg border border-slate-200";
+                row.innerHTML = `
+                    <span class="font-bold text-slate-700">${cat.shortName}</span>
+                    <div class="flex items-center gap-2">
+                        <span class="text-slate-500">Đã làm: <b>${cDone}/50</b></span>
+                        <span class="text-green-600 font-extrabold">Đúng: ${cCorrect}</span>
+                    </div>
+                `;
+                breakdownEl.appendChild(row);
+            });
+
+            // Thang điểm 10 dựa trên 200 câu (hoặc số câu đã làm)
+            const score10 = ((totalCorrect / 200) * 10).toFixed(2);
+            document.getElementById('sum-score').textContent = `${score10}/10`;
+            document.getElementById('sum-correct').textContent = totalCorrect;
+            document.getElementById('sum-wrong').textContent = totalWrong;
+            document.getElementById('summary-subtitle').textContent = `Đã hoàn thành ${totalAnswered}/200 câu (${Math.round(totalAnswered / 2)}%)`;
+
+            document.getElementById('summary-modal').classList.remove('hidden');
+        }
+
+        function closeSummaryModal() {
+            document.getElementById('summary-modal').classList.add('hidden');
+        }
+
+        function confirmRestart() {
+            showDialog(
+                "Làm lại bài tập?",
+                "Bạn muốn xóa kết quả của chuyên đề hiện tại hay toàn bộ 200 câu?",
+                [
+                    {
+                        text: "Dạng này (50 câu)",
+                        class: "btn-3d btn-orange px-3 py-2 rounded-xl text-xs font-bold",
+                        action: () => {
+                            for (let i = 0; i < 50; i++) {
+                                delete state.answers[state.currentCat * 50 + i];
+                            }
+                            state.catPositions[state.currentCat] = 0;
+                            state.reviewMode = false;
+                            saveProgress();
+                            render();
+                        }
+                    },
+                    {
+                        text: "Tất cả 200 câu",
+                        class: "btn-3d btn-blue px-3 py-2 rounded-xl text-xs font-bold",
+                        action: () => {
+                            state.answers = {};
+                            state.catPositions = [0, 0, 0, 0];
+                            state.reviewMode = false;
+                            saveProgress();
+                            render();
+                        }
+                    },
+                    {
+                        text: "Hủy",
+                        class: "btn-3d btn-slate px-3 py-2 rounded-xl text-xs font-bold",
+                        action: () => {}
+                    }
+                ]
+            );
+        }
+
+        function showDialog(title, message, buttons = null) {
+            document.getElementById('dialog-title').textContent = title;
+            document.getElementById('dialog-message').textContent = message;
+            const btnContainer = document.getElementById('dialog-buttons');
+            btnContainer.innerHTML = '';
+
+            const defaultBtns = [
+                {
+                    text: "Đã hiểu",
+                    class: "btn-3d btn-blue px-5 py-2 rounded-xl text-xs font-bold",
+                    action: () => {}
+                }
+            ];
+
+            (buttons || defaultBtns).forEach(b => {
+                const btn = document.createElement('button');
+                btn.textContent = b.text;
+                btn.className = b.class;
+                btn.onclick = () => {
+                    document.getElementById('dialog-modal').classList.add('hidden');
+                    b.action();
+                };
+                btnContainer.appendChild(btn);
+            });
+
+            document.getElementById('dialog-modal').classList.remove('hidden');
+        }
+
+        // Hỗ trợ vuốt trái/phải trên điện thoại để chuyển câu nhanh
+        let touchStartX = 0;
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        document.addEventListener('touchend', e => {
+            const touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 75) {
+                if (diff > 0) nextQuestion();
+                else prevQuestion();
+            }
+        }, { passive: true });
+
+        // Khởi chạy ứng dụng
+        window.onload = function() {
+            loadProgress();
+            render();
+        };
+    </script>
+</body>
+</html>
